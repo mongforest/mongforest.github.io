@@ -1,43 +1,594 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-identity="official">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MongForest</title>
-<style>
-  :root { color-scheme: light dark; }
-  body {
-    margin: 0; padding: 3rem 1.5rem;
-    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    display: flex; justify-content: center;
-  }
-  main { max-width: 34rem; width: 100%; }
-  h1 { font-size: 1.75rem; margin: 0 0 .25rem; letter-spacing: -.02em; }
-  .tagline { margin: 0 0 2.5rem; opacity: .65; }
-  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em;
-       opacity: .55; margin: 2.5rem 0 .75rem; font-weight: 600; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li { padding: .4rem 0; }
-  a { color: inherit; }
-  footer { margin-top: 3.5rem; font-size: .85rem; opacity: .5; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MongForest — Mobile Puzzle Studio</title>
+  <meta name="description" content="MongForest is an independent mobile puzzle studio crafting clean, tactile logic games.">
+  <meta property="og:title" content="MongForest — Mobile Puzzle Studio">
+  <meta property="og:description" content="Small clues that grow into a bigger picture. Independent mobile puzzle games by MongForest.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mongforest.github.io/">
+  <meta property="og:image" content="https://mongforest.github.io/brand/mongforest-logo.png">
+  <link rel="icon" type="image/png" href="brand/mongforest-logo.png">
+  <link rel="stylesheet" href="studio.css">
+  <style>
+    .site-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr);
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+      padding-block: clamp(1.75rem, 4.5vw, 3.25rem);
+    }
+    .site-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: var(--mf-label);
+      font-weight: 650;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--mf-leaf);
+      margin-bottom: .85rem;
+    }
+    .site-eyebrow::before {
+      content: "";
+      width: .5rem;
+      height: .5rem;
+      border-radius: 2px;
+      background: var(--mf-mint);
+      transform: rotate(45deg);
+    }
+    .site-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -.04em;
+      color: #F2F8EF;
+    }
+    .site-hero .lead {
+      margin-top: 1rem;
+      max-width: 48ch;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #C8DED2;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.5rem;
+    }
+    .btn-mint,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .68rem 1.2rem;
+      border-radius: .55rem;
+      font-weight: 650;
+      font-size: .94rem;
+      text-decoration: none;
+      transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+    }
+    .mf-masthead a.btn-mint {
+      background: var(--mf-mint);
+      color: var(--mf-evergreen);
+      border: 1px solid var(--mf-mint);
+    }
+    .mf-masthead a.btn-mint:hover {
+      background: #C4F6E4;
+      color: var(--mf-evergreen);
+      transform: translateY(-1px);
+    }
+    .mf-masthead a.btn-ghost {
+      background: rgba(255, 255, 255, .07);
+      color: #F2F8EF;
+      border: 1px solid #5B8071;
+    }
+    .mf-masthead a.btn-ghost:hover {
+      background: rgba(255, 255, 255, .14);
+      border-color: var(--mf-mint);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .hero-emblem {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 3;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      border-radius: .95rem;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(170, 240, 215, .14), transparent 55%),
+        radial-gradient(circle at 82% 84%, rgba(186, 214, 133, .14), transparent 55%),
+        linear-gradient(150deg, #16382E 0%, #0D231C 100%);
+      border: 1px solid rgba(170, 240, 215, .22);
+      overflow: hidden;
+    }
+    .hero-emblem::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(170, 240, 215, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(170, 240, 215, .055) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .hero-emblem img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: min(76%, 15.5rem);
+      height: auto;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+    }
+    .mf-masthead .controls button {
+      padding: .32rem .72rem;
+      font-size: var(--mf-label);
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid #4A6D60;
+      background: transparent;
+      color: #E3F2EA;
+      cursor: pointer;
+    }
+    .mf-masthead .controls button:hover {
+      border-color: var(--mf-mint);
+      color: var(--mf-mint);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .5rem 1rem;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--mf-space);
+      margin-top: 1.35rem;
+    }
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+      padding: clamp(1.25rem, 2.5vw, 1.85rem);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .game-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .game-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+    .game-card-title {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .game-badge-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 2.85rem;
+      height: 2.85rem;
+      border-radius: .65rem;
+      background: var(--mf-evergreen);
+      color: var(--mf-mint);
+      border: 1px solid rgba(170, 240, 215, .28);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -.03em;
+    }
+    .game-badge-icon.leaf {
+      color: var(--mf-leaf);
+    }
+    .game-card h3 {
+      font-size: 1.2rem;
+    }
+    .game-meta {
+      font-size: var(--mf-label);
+      color: var(--muted);
+      margin-top: .12rem;
+    }
+    .game-desc {
+      color: var(--muted);
+      font-size: .96rem;
+      line-height: 1.65;
+    }
+    .game-links {
+      margin-top: auto;
+      padding-top: .5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem 1.15rem;
+      font-size: .93rem;
+      font-weight: 600;
+    }
+    .btn-card {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .48rem .9rem;
+      border-radius: .48rem;
+      background: var(--accent-bg);
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-card:hover {
+      border-color: var(--accent);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--mf-space);
+      margin-top: 1.35rem;
+    }
+    .pillar {
+      border-top: 2px solid var(--accent);
+      padding-top: 1rem;
+    }
+    .pillar-num {
+      font: 600 var(--mf-label)/1 var(--mf-mono);
+      color: var(--accent);
+      margin-bottom: .45rem;
+    }
+    .pillar h3 {
+      margin-bottom: .5rem;
+    }
+    .pillar p {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem 2rem;
+    }
+    .support-item dt {
+      font-size: var(--mf-label);
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+      margin-bottom: .35rem;
+    }
+    .support-item dd {
+      margin: 0;
+      font-size: .98rem;
+    }
+    .support-item .sub {
+      display: block;
+      margin-top: .25rem;
+      font-size: var(--mf-label);
+      color: var(--muted);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem 1.5rem;
+      color: var(--muted);
+      font-size: var(--mf-label);
+    }
+    .site-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem 1.2rem;
+    }
+
+    [data-lang="ko"] .lang-en { display: none; }
+    [data-lang="en"] .lang-ko { display: none; }
+
+    @media (max-width: 52rem) {
+      .site-hero { grid-template-columns: 1fr; }
+      .hero-emblem { max-width: 24rem; aspect-ratio: 16 / 9; }
+      .games-grid, .pillars, .support-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body>
-<main>
-  <h1>MongForest</h1>
-  <p class="tagline">Mobile puzzle games.</p>
+<body class="mf-page" data-lang="en">
+  <header class="mf-masthead">
+    <div class="mf-top">
+      <a class="mf-brand" href="index.html" aria-label="MongForest home">MongForest</a>
+      <nav aria-label="Primary navigation">
+        <a href="#games"><span class="lang-en">Games</span><span class="lang-ko">게임</span></a>
+        <a href="#studio"><span class="lang-en">Studio</span><span class="lang-ko">스튜디오</span></a>
+        <a href="#support"><span class="lang-en">Support &amp; Privacy</span><span class="lang-ko">지원 · 정책</span></a>
+      </nav>
+      <div class="controls">
+        <button type="button" id="lang-toggle" aria-label="Switch language">한국어</button>
+        <button type="button" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </div>
 
-  <h2>Games</h2>
-  <ul>
-    <li>Dice Sort <span style="opacity:.55">— in development</span></li>
-  </ul>
+    <div class="site-hero">
+      <div>
+        <div class="site-eyebrow">
+          <span class="lang-en">Independent Mobile Puzzle Studio</span>
+          <span class="lang-ko">독립 모바일 퍼즐 스튜디오</span>
+        </div>
+        <h1>
+          <span class="lang-en">Small clues that grow into a bigger picture.</span>
+          <span class="lang-ko">작은 단서가 숲처럼 큰 그림이 되는 퍼즐.</span>
+        </h1>
+        <p class="lead">
+          <span class="lang-en">MongForest crafts clean, tactile mobile puzzle games built around clear rules, fair deduction, and unhurried one-handed play.</span>
+          <span class="lang-ko">MongForest는 명쾌한 규칙과 정직한 추리, 편안한 한 손 조작에 집중한 모바일 퍼즐 게임을 만듭니다.</span>
+        </p>
+        <div class="hero-cta">
+          <a class="btn-mint" href="https://play.google.com/store/apps/developer?id=MongForest" target="_blank" rel="noopener">
+            <span class="lang-en">Google Play Store ↗</span>
+            <span class="lang-ko">Google Play 스토어 ↗</span>
+          </a>
+          <a class="btn-ghost" href="mailto:mongforest.help@gmail.com">
+            <span class="lang-en">Contact Support</span>
+            <span class="lang-ko">고객 지원 문의</span>
+          </a>
+        </div>
+      </div>
 
-  <h2>Privacy</h2>
-  <ul>
-    <li><a href="/dice-sort-puzzle/privacy.html">Dice Sort — Privacy Policy</a></li>
-  </ul>
+      <div class="hero-emblem" aria-hidden="true">
+        <img src="brand/mongforest-logo-transparent.png" width="1440" height="960" alt="">
+      </div>
+    </div>
+  </header>
 
-  <footer>© 2026 MongForest</footer>
-</main>
+  <main>
+    <section class="mf-section" id="games" aria-labelledby="games-title">
+      <div class="section-head">
+        <h2 id="games-title">
+          <span class="lang-en">Games</span>
+          <span class="lang-ko">게임</span>
+        </h2>
+        <p>
+          <span class="lang-en">Available and upcoming Android puzzle titles</span>
+          <span class="lang-ko">출시작과 준비 중인 Android 퍼즐 타이틀</span>
+        </p>
+      </div>
+
+      <div class="games-grid">
+        <article class="game-card">
+          <div class="game-card-head">
+            <div class="game-card-title">
+              <div class="game-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/>
+                  <circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/>
+                  <circle cx="8.5" cy="15.5" r="1.6" fill="currentColor"/>
+                  <circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Dice Sort Puzzle</h3>
+                <p class="game-meta">Android · Puzzle</p>
+              </div>
+            </div>
+            <span class="mf-state" data-state="done">
+              <span class="lang-en">Live on Play</span>
+              <span class="lang-ko">출시됨</span>
+            </span>
+          </div>
+          <p class="game-desc">
+            <span class="lang-en">Combine color matching and number merging on a compact dice board. Move dice thoughtfully, line up matching colors and values, and clear stages at your own pace.</span>
+            <span class="lang-ko">색상 정렬과 숫자 합치기를 결합한 주사위 퍼즐입니다. 같은 색과 숫자의 주사위를 나란히 배치해 단계별로 합치며 여유롭게 두뇌를 풀어 보세요.</span>
+          </p>
+          <div class="game-links">
+            <a class="btn-card" href="https://play.google.com/store/apps/details?id=com.mongforest.number.sort.puzzle" target="_blank" rel="noopener">
+              <span class="lang-en">View on Google Play ↗</span>
+              <span class="lang-ko">Google Play에서 보기 ↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-card-head">
+            <div class="game-card-title">
+              <div class="game-badge-icon leaf" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/>
+                  <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+                  <circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Dice Sort</h3>
+                <p class="game-meta">Android · Logic Puzzle</p>
+              </div>
+            </div>
+            <span class="mf-state" data-state="active">
+              <span class="lang-en">Coming Soon</span>
+              <span class="lang-ko">출시 준비 중</span>
+            </span>
+          </div>
+          <p class="game-desc">
+            <span class="lang-en">A redesigned sorting puzzle built on the MongForest studio engine—featuring hand-tuned difficulty curves, crisp readability, and zero timer pressure.</span>
+            <span class="lang-ko">MongForest 스튜디오 엔진으로 새롭게 제작 중인 정렬 퍼즐입니다. 정교하게 설계된 난이도 곡선과 높은 가독성, 시간 압박 없는 플레이를 준비하고 있습니다.</span>
+          </p>
+          <div class="game-links">
+            <a class="btn-card" href="dice-sort-puzzle/privacy.html">
+              <span class="lang-en">Privacy Policy</span>
+              <span class="lang-ko">개인정보처리방침</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mf-section" id="studio" aria-labelledby="studio-title">
+      <div class="section-head">
+        <h2 id="studio-title">
+          <span class="lang-en">How We Build</span>
+          <span class="lang-ko">제작 원칙</span>
+        </h2>
+        <p>
+          <span class="lang-en">Focused craft for everyday puzzle sessions</span>
+          <span class="lang-ko">매일 가볍게 즐기는 퍼즐을 위한 기본기</span>
+        </p>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar">
+          <div class="pillar-num">01</div>
+          <h3>
+            <span class="lang-en">Clear Rules, Fair Logic</span>
+            <span class="lang-ko">명쾌한 규칙과 정직한 추리</span>
+          </h3>
+          <p>
+            <span class="lang-en">Every mechanic is readable within seconds, and stages are verified so solutions reward observation rather than blind trial and error.</span>
+            <span class="lang-ko">몇 초 안에 이해되는 단순한 규칙 위에, 찍기가 아닌 관찰과 추리로 풀리는 스테이지를 검증해 담습니다.</span>
+          </p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-num">02</div>
+          <h3>
+            <span class="lang-en">Built for One-Hand Play</span>
+            <span class="lang-ko">한 손 모바일 플레이 최적화</span>
+          </h3>
+          <p>
+            <span class="lang-en">Clean contrast, generous tap targets, and responsive portrait layouts tuned across phones, long screens, and tablets.</span>
+            <span class="lang-ko">높은 대비, 넉넉한 터치 영역, 다양한 스마트폰과 태블릿 화면비에 맞춘 세로 레이아웃을 기본으로 설계합니다.</span>
+          </p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-num">03</div>
+          <h3>
+            <span class="lang-en">Respect for Privacy</span>
+            <span class="lang-ko">플레이어 프라이버시 존중</span>
+          </h3>
+          <p>
+            <span class="lang-en">No forced sign-ups or unnecessary permissions. Game progress stays on your device, backed by clear consent and transparent policies.</span>
+            <span class="lang-ko">불필요한 회원가입이나 권한 요구 없이 기기 로컬에 진행도를 저장하며, 투명한 동의 절차와 개인정보처리방침을 제공합니다.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mf-section" id="support" aria-labelledby="support-title">
+      <div class="section-head">
+        <h2 id="support-title">
+          <span class="lang-en">Support &amp; Legal</span>
+          <span class="lang-ko">지원 및 정책</span>
+        </h2>
+        <p>
+          <span class="lang-en">Questions, feedback, or data requests</span>
+          <span class="lang-ko">게임 문의, 피드백 및 개인정보 관련 요청</span>
+        </p>
+      </div>
+
+      <div class="mf-panel">
+        <dl class="support-grid">
+          <div class="support-item">
+            <dt><span class="lang-en">Support Email</span><span class="lang-ko">지원 이메일</span></dt>
+            <dd>
+              <a href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a>
+              <span class="sub">
+                <span class="lang-en">Bug reports, purchase help, and data deletion inquiries</span>
+                <span class="lang-ko">버그 제보, 결제 문의 및 데이터 삭제 요청</span>
+              </span>
+            </dd>
+          </div>
+
+          <div class="support-item">
+            <dt><span class="lang-en">Storefront</span><span class="lang-ko">스토어</span></dt>
+            <dd>
+              <a href="https://play.google.com/store/apps/developer?id=MongForest" target="_blank" rel="noopener">Google Play — MongForest ↗</a>
+              <span class="sub">
+                <span class="lang-en">Official Android developer page</span>
+                <span class="lang-ko">공식 Android 개발자 페이지</span>
+              </span>
+            </dd>
+          </div>
+
+          <div class="support-item">
+            <dt><span class="lang-en">Privacy Policy</span><span class="lang-ko">개인정보처리방침</span></dt>
+            <dd>
+              <a href="dice-sort-puzzle/privacy.html">Dice Sort — Privacy Policy</a>
+              <span class="sub">
+                <span class="lang-en">Data collection, consent, and deletion details</span>
+                <span class="lang-ko">데이터 수집·동의·삭제 안내</span>
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 MongForest</span>
+    <div class="site-footer-links">
+      <a href="dice-sort-puzzle/privacy.html">Privacy Policy</a>
+      <a href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const root = document.documentElement;
+      const langBtn = document.getElementById("lang-toggle");
+      const themeBtn = document.getElementById("theme-toggle");
+
+      function setLang(lang) {
+        body.dataset.lang = lang;
+        root.lang = lang;
+        langBtn.textContent = lang === "en" ? "한국어" : "English";
+      }
+
+      if ((navigator.language || "").toLowerCase().startsWith("ko")) {
+        setLang("ko");
+      }
+
+      langBtn.addEventListener("click", function () {
+        setLang(body.dataset.lang === "en" ? "ko" : "en");
+      });
+
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+      function currentTheme() {
+        return root.dataset.theme || (prefersDark.matches ? "dark" : "light");
+      }
+      function updateThemeLabel() {
+        themeBtn.textContent = currentTheme() === "dark" ? "Light" : "Dark";
+      }
+      updateThemeLabel();
+      themeBtn.addEventListener("click", function () {
+        root.dataset.theme = currentTheme() === "dark" ? "light" : "dark";
+        updateThemeLabel();
+      });
+    })();
+  </script>
 </body>
 </html>
