@@ -1,248 +1,275 @@
 <!doctype html>
-<html lang="en" data-identity="official">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terms of Service — MongForest</title>
   <meta name="description" content="Terms of Service for mobile games published by MongForest, including Dice Sort, Dice Sort Puzzle and Block Sort Factory.">
   <link rel="icon" type="image/png" href="brand/mongforest-logo.png">
-  <link rel="stylesheet" href="studio.css">
-  <style>
-    .policy-wrap { max-width: 48rem; }
-    .policy-body p { margin-top: .85rem; }
-    .policy-body ul { margin-top: .85rem; padding-left: 1.25rem; }
-    .policy-body li { padding: .3rem 0; }
-    .controls { display: flex; align-items: center; gap: .45rem; }
-    .mf-masthead .controls button {
-      padding: .32rem .72rem;
-      font-size: var(--mf-label);
-      font-weight: 600;
-      border-radius: 999px;
-      border: 1px solid #4A6D60;
-      background: transparent;
-      color: #E3F2EA;
-      cursor: pointer;
-    }
-    .mf-masthead .controls button:hover { border-color: var(--mf-mint); color: var(--mf-mint); }
-    .policy-footer {
-      border-top: 1px solid var(--line);
-      padding-top: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .75rem 1.2rem;
-      color: var(--muted);
-      font-size: var(--mf-label);
-    }
-    .policy-footer-links { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; }
-    [data-lang="ko"] .lang-en { display: none; }
-    [data-lang="en"] .lang-ko { display: none; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="site.css">
 </head>
-<body class="mf-page" data-lang="en">
-  <header class="mf-masthead">
-    <div class="mf-top">
-      <a class="mf-brand" href="index.html" aria-label="MongForest home">MongForest</a>
-      <nav aria-label="Navigation">
-        <a href="index.html"><span class="lang-en">← MongForest Home</span><span class="lang-ko">← MongForest 홈</span></a>
-        <a href="dice-sort-puzzle/privacy.html"><span class="lang-en">Privacy Policy</span><span class="lang-ko">개인정보처리방침</span></a>
+<body data-lang="en">
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html" aria-label="MongForest Home">
+        <span class="brand-badge">
+          <img src="brand/mongforest-logo-transparent.png" width="1440" height="960" alt="MongForest">
+        </span>
+        <span class="brand-word">MongForest</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="index.html"><span class="lang-en">Home</span><span class="lang-ko">홈</span></a>
+        <a href="brick-sort/privacy.html"><span class="lang-en">Privacy (Block Sort Factory)</span><span class="lang-ko">개인정보처리방침 (Block Sort Factory)</span></a>
+        <a href="dice-sort-puzzle/privacy.html"><span class="lang-en">Privacy (Dice Sort)</span><span class="lang-ko">개인정보처리방침 (Dice Sort)</span></a>
       </nav>
-      <div class="controls">
-        <button type="button" id="lang-toggle" aria-label="Switch language">한국어</button>
+
+      <div class="nav-controls">
+        <button type="button" id="lang-toggle" class="pill-toggle" aria-label="한국어로 전환">한국어</button>
+        <button type="button" id="theme-toggle" class="pill-toggle icon-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+        <button type="button" id="menu-toggle" class="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
       </div>
     </div>
-    <div class="mf-intro">
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="index.html"><span class="lang-en">← MongForest Home</span><span class="lang-ko">← MongForest 홈</span></a>
+    <a href="brick-sort/privacy.html"><span class="lang-en">Privacy Policy — Block Sort Factory</span><span class="lang-ko">개인정보처리방침 — Block Sort Factory</span></a>
+    <a href="dice-sort-puzzle/privacy.html"><span class="lang-en">Privacy Policy — Dice Sort</span><span class="lang-ko">개인정보처리방침 — Dice Sort</span></a>
+  </nav>
+
+  <section class="legal-hero">
+    <div class="container" style="max-width:820px;">
+      <a class="legal-breadcrumb" href="index.html">
+        <span class="lang-en">← Back to MongForest</span>
+        <span class="lang-ko">← MongForest 홈으로</span>
+      </a>
       <h1>
         <span class="lang-en">Terms of Service</span>
         <span class="lang-ko">서비스 이용약관</span>
       </h1>
-      <p>
+      <p class="legal-meta">
         <span class="lang-en">Last updated: 2026-12-08 · Applies to MongForest mobile games (Dice Sort, Dice Sort Puzzle, Block Sort Factory)</span>
         <span class="lang-ko">최종 수정일: 2026-12-08 · 적용 게임: MongForest 모바일 게임(Dice Sort, Dice Sort Puzzle, Block Sort Factory)</span>
       </p>
     </div>
-  </header>
+  </section>
 
-  <main class="policy-wrap policy-body">
-    <div class="lang-en">
-      <section class="mf-section">
-        <p>These Terms of Service ("Terms") govern your download and use of mobile games published by
-        <strong>MongForest</strong> ("we", "us"), including <strong>Dice Sort</strong>,
-        <strong>Dice Sort Puzzle</strong> and <strong>Block Sort Factory</strong> (collectively, the "Games"). By installing or playing any
-        of the Games, you agree to these Terms.</p>
-      </section>
+  <main class="legal-main">
+    <div class="container">
+      <article class="legal-card">
+        <div class="lang-en">
+          <section class="legal-section">
+            <p>These Terms of Service ("Terms") govern your download and use of mobile games published by
+            <strong>MongForest</strong> ("we", "us"), including <strong>Dice Sort</strong>,
+            <strong>Dice Sort Puzzle</strong> and <strong>Block Sort Factory</strong> (collectively, the "Games"). By installing or playing any
+            of the Games, you agree to these Terms.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>1. Eligibility</h2>
-        <p>The Games are intended for users aged 13 and older (or the minimum age required in your
-        country). If you are under the age of majority in your jurisdiction, you must have permission
-        from a parent or legal guardian before playing or making any in-app purchase.</p>
-      </section>
+          <section class="legal-section">
+            <h2>1. Eligibility</h2>
+            <p>The Games are intended for users aged 13 and older (or the minimum age required in your
+            country). If you are under the age of majority in your jurisdiction, you must have permission
+            from a parent or legal guardian before playing or making any in-app purchase.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>2. License and Acceptable Use</h2>
-        <p>We grant you a limited, non-exclusive, non-transferable, revocable license to download and
-        play the Games for personal, non-commercial entertainment. You agree not to:</p>
-        <ul>
-          <li>Copy, modify, distribute, sell, or lease any part of the Games or their assets;</li>
-          <li>Reverse engineer, decompile, or attempt to extract source code except where permitted by law;</li>
-          <li>Use cheats, exploits, automation software, or modified builds to interfere with gameplay, ads, or billing.</li>
-        </ul>
-      </section>
+          <section class="legal-section">
+            <h2>2. License and Acceptable Use</h2>
+            <p>We grant you a limited, non-exclusive, non-transferable, revocable license to download and
+            play the Games for personal, non-commercial entertainment. You agree not to:</p>
+            <ul>
+              <li>Copy, modify, distribute, sell, or lease any part of the Games or their assets;</li>
+              <li>Reverse engineer, decompile, or attempt to extract source code except where permitted by law;</li>
+              <li>Use cheats, exploits, automation software, or modified builds to interfere with gameplay, ads, or billing.</li>
+            </ul>
+          </section>
 
-      <section class="mf-section">
-        <h2>3. In-App Purchases and Refunds</h2>
-        <p>Some Games offer optional in-app purchases (such as ad removal or digital items). All
-        payments are processed securely by Google Play. Prices, billing, and refunds are subject to
-        Google Play's Terms of Service and refund policies, as well as any mandatory consumer
-        protection rights applicable in your country or region (including the EEA, UK, and Republic
-        of Korea). For purchase assistance, contact <strong>mongforest.help@gmail.com</strong>.</p>
-        <p><strong>Virtual items.</strong> Coins and other in-game items, whether earned or purchased, are a
-        limited license to use them inside the Game. They have no cash value, cannot be exchanged for money
-        or transferred, and are used up when spent. "Remove Ads" turns off interstitial and banner ads;
-        optional rewarded ads that you choose to watch remain available.</p>
-        <p><strong>Regional availability.</strong> In-app purchases depend on Google Play billing and may be
-        unavailable in some countries or regions. The Games remain free to play there.</p>
-      </section>
+          <section class="legal-section">
+            <h2>3. In-App Purchases and Refunds</h2>
+            <p>Some Games offer optional in-app purchases (such as ad removal or digital items). All
+            payments are processed securely by Google Play. Prices, billing, and refunds are subject to
+            Google Play's Terms of Service and refund policies, as well as any mandatory consumer
+            protection rights applicable in your country or region (including the EEA, UK, and Republic
+            of Korea). For purchase assistance, contact <strong>mongforest.help@gmail.com</strong>.</p>
+            <p><strong>Virtual items.</strong> Coins and other in-game items, whether earned or purchased, are a
+            limited license to use them inside the Game. They have no cash value, cannot be exchanged for money
+            or transferred, and are used up when spent. "Remove Ads" turns off interstitial and banner ads;
+            optional rewarded ads that you choose to watch remain available.</p>
+            <p><strong>Regional availability.</strong> In-app purchases depend on Google Play billing and may be
+            unavailable in some countries or regions. The Games remain free to play there.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>4. Advertisements</h2>
-        <p>The Games may display advertisements provided by Google AdMob and, in some Games, its mediation
-        partners. Where required by law, you will be presented with consent options for ad
-        personalization. Our data practices are described in each Game's privacy policy:
-        <a href="dice-sort-puzzle/privacy.html">Dice Sort Puzzle</a> ·
-        <a href="brick-sort/privacy.html">Block Sort Factory</a>.</p>
-      </section>
+          <section class="legal-section">
+            <h2>4. Advertisements</h2>
+            <p>The Games may display advertisements provided by Google AdMob and, in some Games, its mediation
+            partners. Where required by law, you will be presented with consent options for ad
+            personalization. Our data practices are described in each Game's privacy policy:
+            <a href="dice-sort-puzzle/privacy.html">Dice Sort Puzzle</a> ·
+            <a href="brick-sort/privacy.html">Block Sort Factory</a>.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>5. Game Progress and Availability</h2>
-        <p>The Games do not require an account. Your progress is stored locally on your device (and
-        standard platform backup if enabled). Uninstalling a Game or changing devices may result in
-        loss of local progress. We may update, modify, or discontinue Games or features to maintain
-        compatibility, security, or service quality.</p>
-      </section>
+          <section class="legal-section">
+            <h2>5. Game Progress and Availability</h2>
+            <p>The Games do not require an account. Your progress is stored locally on your device (and
+            standard platform backup if enabled). Uninstalling a Game or changing devices may result in
+            loss of local progress. We may update, modify, or discontinue Games or features to maintain
+            compatibility, security, or service quality.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>6. Intellectual Property</h2>
-        <p>All rights, title, and interest in the Games—including code, puzzle designs, artwork, audio,
-        and the MongForest brand—belong to MongForest or its licensors.</p>
-        <p>Some artwork, sound, music and visual effects in the Games were created with the help of
-        generative AI tools and then selected and edited by MongForest.</p>
-      </section>
+          <section class="legal-section">
+            <h2>6. Intellectual Property</h2>
+            <p>All rights, title, and interest in the Games—including code, puzzle designs, artwork, audio,
+            and the MongForest brand—belong to MongForest or its licensors.</p>
+            <p>Some artwork, sound, music and visual effects in the Games were created with the help of
+            generative AI tools and then selected and edited by MongForest.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>7. Disclaimer and Liability</h2>
-        <p>The Games are provided "as is" and "as available." To the maximum extent permitted by
-        applicable law, MongForest disclaims implied warranties and is not liable for indirect or
-        incidental damages arising from use of the Games. Nothing in these Terms limits or excludes
-        any statutory consumer rights that cannot lawfully be waived in your jurisdiction.</p>
-      </section>
+          <section class="legal-section">
+            <h2>7. Disclaimer and Liability</h2>
+            <p>The Games are provided "as is" and "as available." To the maximum extent permitted by
+            applicable law, MongForest disclaims implied warranties and is not liable for indirect or
+            incidental damages arising from use of the Games. Nothing in these Terms limits or excludes
+            any statutory consumer rights that cannot lawfully be waived in your jurisdiction.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>8. Changes and Contact</h2>
-        <p>We may update these Terms from time to time. The latest version will always be published
-        at this URL. If you have questions about these Terms or need support, contact us at:
-        <strong><a href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a></strong>.</p>
-      </section>
-    </div>
+          <section class="legal-section">
+            <h2>8. Changes and Contact</h2>
+            <p>We may update these Terms from time to time. The latest version will always be published
+            at this URL. If you have questions about these Terms or need support, contact us at:
+            <strong><a href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a></strong>.</p>
+          </section>
+        </div>
 
-    <div class="lang-ko">
-      <section class="mf-section">
-        <p>본 이용약관("약관")은 <strong>MongForest</strong>("스튜디오")가 Google Play를 통해 제공하는
-        <strong>Dice Sort</strong>, <strong>Dice Sort Puzzle</strong>, <strong>Block Sort Factory</strong> 등 모바일 게임("게임")의 설치 및 이용 조건을
-        규정합니다. 게임을 설치하거나 실행하면 본 약관에 동의하는 것으로 간주됩니다.</p>
-      </section>
+        <div class="lang-ko">
+          <section class="legal-section">
+            <p>본 이용약관("약관")은 <strong>MongForest</strong>("스튜디오")가 Google Play를 통해 제공하는
+            <strong>Dice Sort</strong>, <strong>Dice Sort Puzzle</strong>, <strong>Block Sort Factory</strong> 등 모바일 게임("게임")의 설치 및 이용 조건을
+            규정합니다. 게임을 설치하거나 실행하면 본 약관에 동의하는 것으로 간주됩니다.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>1. 이용 자격</h2>
-        <p>게임은 만 13세 이상(또는 거주 국가의 법정 최소 연령 이상)을 대상으로 합니다. 미성년자가 게임을
-        이용하거나 인앱 결제를 진행하는 경우 법정대리인의 동의를 받아야 합니다.</p>
-      </section>
+          <section class="legal-section">
+            <h2>1. 이용 자격</h2>
+            <p>게임은 만 13세 이상(또는 거주 국가의 법정 최소 연령 이상)을 대상으로 합니다. 미성년자가 게임을
+            이용하거나 인앱 결제를 진행하는 경우 법정대리인의 동의를 받아야 합니다.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>2. 라이선스 및 금지 행위</h2>
-        <p>스튜디오는 이용자에게 개인적·비상업적 오락 목적으로 게임을 설치하고 플레이할 수 있는 제한적·비독점적·양도 불가
-        라이선스를 부여합니다. 이용자는 다음 행위를 해서는 안 됩니다.</p>
-        <ul>
-          <li>게임 및 포함된 리소스를 무단 복제·수정·배포·판매하는 행위</li>
-          <li>법령에서 허용하는 범위를 넘어 리버스 엔지니어링·디컴파일을 시도하는 행위</li>
-          <li>치트, 변조 빌드, 자동화 도구 등을 이용해 게임 플레이·광고·결제 시스템을 방해하는 행위</li>
-        </ul>
-      </section>
+          <section class="legal-section">
+            <h2>2. 라이선스 및 금지 행위</h2>
+            <p>스튜디오는 이용자에게 개인적·비상업적 오락 목적으로 게임을 설치하고 플레이할 수 있는 제한적·비독점적·양도 불가
+            라이선스를 부여합니다. 이용자는 다음 행위를 해서는 안 됩니다.</p>
+            <ul>
+              <li>게임 및 포함된 리소스를 무단 복제·수정·배포·판매하는 행위</li>
+              <li>법령에서 허용하는 범위를 넘어 리버스 엔지니어링·디컴파일을 시도하는 행위</li>
+              <li>치트, 변조 빌드, 자동화 도구 등을 이용해 게임 플레이·광고·결제 시스템을 방해하는 행위</li>
+            </ul>
+          </section>
 
-      <section class="mf-section">
-        <h2>3. 인앱 결제 및 환불</h2>
-        <p>일부 게임은 광고 제거 등 선택적 인앱 결제를 제공합니다. 모든 결제는 Google Play를 통해 처리되며,
-        청약철회 및 환불은 Google Play 환불 정책과 대한민국 전자상거래법, EEA·영국 소비자 보호법 등
-        거주 지역의 강행 법규를 따릅니다. 결제 관련 문의는 <strong>mongforest.help@gmail.com</strong>으로 연락해 주세요.</p>
-        <p><strong>게임 내 재화.</strong> 코인 등 게임 내 아이템은 얻었든 구매했든 게임 안에서 쓸 수 있는 제한적
-        이용권입니다. 현금 가치가 없고 현금으로 바꾸거나 다른 사람에게 넘길 수 없으며, 사용하면 소멸합니다.
-        「광고 제거」는 전면 · 배너 광고를 끄며, 이용자가 직접 골라 보는 보상형 광고는 계속 제공됩니다.</p>
-        <p><strong>지역별 제공.</strong> 인앱 결제는 Google Play 결제를 따르며 일부 국가 · 지역에서는 제공되지 않을 수
-        있습니다. 그 지역에서도 게임은 무료로 플레이할 수 있습니다.</p>
-      </section>
+          <section class="legal-section">
+            <h2>3. 인앱 결제 및 환불</h2>
+            <p>일부 게임은 광고 제거 등 선택적 인앱 결제를 제공합니다. 모든 결제는 Google Play를 통해 처리되며,
+            청약철회 및 환불은 Google Play 환불 정책과 대한민국 전자상거래법, EEA·영국 소비자 보호법 등
+            거주 지역의 강행 법규를 따릅니다. 결제 관련 문의는 <strong>mongforest.help@gmail.com</strong>으로 연락해 주세요.</p>
+            <p><strong>게임 내 재화.</strong> 코인 등 게임 내 아이템은 얻었든 구매했든 게임 안에서 쓸 수 있는 제한적
+            이용권입니다. 현금 가치가 없고 현금으로 바꾸거나 다른 사람에게 넘길 수 없으며, 사용하면 소멸합니다.
+            「광고 제거」는 전면 · 배너 광고를 끄며, 이용자가 직접 골라 보는 보상형 광고는 계속 제공됩니다.</p>
+            <p><strong>지역별 제공.</strong> 인앱 결제는 Google Play 결제를 따르며 일부 국가 · 지역에서는 제공되지 않을 수
+            있습니다. 그 지역에서도 게임은 무료로 플레이할 수 있습니다.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>4. 광고</h2>
-        <p>게임에는 Google AdMob(일부 게임은 미디에이션 파트너 포함)이 제공하는 광고가 포함될 수 있습니다.
-        관련 법령이 요구하는 지역에서는 맞춤형 광고 동의 절차를 제공하며, 데이터 처리 내용은 게임별 개인정보처리방침에서
-        확인할 수 있습니다: <a href="dice-sort-puzzle/privacy.html">Dice Sort Puzzle</a> ·
-        <a href="brick-sort/privacy.html">Block Sort Factory</a>.</p>
-      </section>
+          <section class="legal-section">
+            <h2>4. 광고</h2>
+            <p>게임에는 Google AdMob(일부 게임은 미디에이션 파트너 포함)이 제공하는 광고가 포함될 수 있습니다.
+            관련 법령이 요구하는 지역에서는 맞춤형 광고 동의 절차를 제공하며, 데이터 처리 내용은 게임별 개인정보처리방침에서
+            확인할 수 있습니다: <a href="dice-sort-puzzle/privacy.html">Dice Sort Puzzle</a> ·
+            <a href="brick-sort/privacy.html">Block Sort Factory</a>.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>5. 진행 데이터 및 서비스 변경</h2>
-        <p>게임은 별도 회원가입 없이 기기 로컬(및 기기 기본 백업 설정)에 진행 데이터를 저장합니다. 앱 삭제나
-        기기 변경 시 로컬 데이터가 초기화될 수 있으며, 스튜디오는 안정성·호환성 유지를 위해 게임을 업데이트하거나
-        기능을 변경·종료할 수 있습니다.</p>
-      </section>
+          <section class="legal-section">
+            <h2>5. 진행 데이터 및 서비스 변경</h2>
+            <p>게임은 별도 회원가입 없이 기기 로컬(및 기기 기본 백업 설정)에 진행 데이터를 저장합니다. 앱 삭제나
+            기기 변경 시 로컬 데이터가 초기화될 수 있으며, 스튜디오는 안정성·호환성 유지를 위해 게임을 업데이트하거나
+            기능을 변경·종료할 수 있습니다.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>6. 지식재산권</h2>
-        <p>게임의 코드, 퍼즐 구성, 그래픽, 사운드 및 MongForest 브랜드에 대한 모든 권리는 스튜디오 또는
-        정당한 라이선스 보유자에게 귀속됩니다.</p>
-        <p>게임의 일부 그림 · 소리 · 음악 · 시각 효과는 생성형 AI 도구의 도움으로 만든 뒤 스튜디오가 고르고 다듬었습니다.</p>
-      </section>
+          <section class="legal-section">
+            <h2>6. 지식재산권</h2>
+            <p>게임의 코드, 퍼즐 구성, 그래픽, 사운드 및 MongForest 브랜드에 대한 모든 권리는 스튜디오 또는
+            정당한 라이선스 보유자에게 귀속됩니다.</p>
+            <p>게임의 일부 그림 · 소리 · 음악 · 시각 효과는 생성형 AI 도구의 도움으로 만든 뒤 스튜디오가 고르고 다듬었습니다.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>7. 면책 및 책임 제한</h2>
-        <p>게임은 "있는 그대로" 제공되며, 관련 법령이 허용하는 최대 범위 내에서 간접·부수적 손해에 대한 책임을
-        제한합니다. 단, 본 약관의 어떠한 조항도 이용자 거주 국가의 강행 소비자 보호 권리를 배제하거나 제한하지 않습니다.</p>
-      </section>
+          <section class="legal-section">
+            <h2>7. 면책 및 책임 제한</h2>
+            <p>게임은 "있는 그대로" 제공되며, 관련 법령이 허용하는 최대 범위 내에서 간접·부수적 손해에 대한 책임을
+            제한합니다. 단, 본 약관의 어떠한 조항도 이용자 거주 국가의 강행 소비자 보호 권리를 배제하거나 제한하지 않습니다.</p>
+          </section>
 
-      <section class="mf-section">
-        <h2>8. 약관 개정 및 문의</h2>
-        <p>약관이 변경될 경우 최신 버전은 항상 이 URL에 게시됩니다. 약관 또는 게임 이용에 관한 문의는
-        <strong><a href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a></strong>으로 연락해 주세요.</p>
-      </section>
+          <section class="legal-section">
+            <h2>8. 약관 개정 및 문의</h2>
+            <p>약관이 변경될 경우 최신 버전은 항상 이 URL에 게시됩니다. 약관 또는 게임 이용에 관한 문의는
+            <strong><a href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a></strong>으로 연락해 주세요.</p>
+          </section>
+        </div>
+      </article>
     </div>
   </main>
 
-  <footer class="policy-footer">
-    <span>© 2026 MongForest</span>
-    <div class="policy-footer-links">
-      <a href="index.html">mongforest.github.io</a>
-      <a href="dice-sort-puzzle/privacy.html">Privacy Policy (Dice Sort Puzzle)</a>
-      <a href="brick-sort/privacy.html">Privacy Policy (Block Sort Factory)</a>
-      <a href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="brand/mongforest-logo-transparent.png" width="1440" height="960" alt="MongForest">
+          <p>
+            <span class="lang-en">Independent mobile puzzle studio crafting clean, tactile logic games.</span>
+            <span class="lang-ko">명쾌한 규칙과 정직한 손맛의 모바일 퍼즐을 만드는 독립 게임 스튜디오.</span>
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4><span class="lang-en">Studio</span><span class="lang-ko">스튜디오</span></h4>
+          <ul>
+            <li><a href="index.html"><span class="lang-en">Home</span><span class="lang-ko">홈</span></a></li>
+            <li><a href="index.html#games"><span class="lang-en">Games</span><span class="lang-ko">게임</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4><span class="lang-en">Legal</span><span class="lang-ko">정책</span></h4>
+          <ul>
+            <li><a href="terms.html"><span class="lang-en">Terms of Service</span><span class="lang-ko">서비스 이용약관</span></a></li>
+            <li><a href="brick-sort/privacy.html">Privacy Policy (Block Sort Factory)</a></li>
+            <li><a href="dice-sort-puzzle/privacy.html">Privacy Policy (Dice Sort Puzzle)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4><span class="lang-en">Contact</span><span class="lang-ko">문의</span></h4>
+          <ul>
+            <li><a href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a></li>
+            <li><a href="https://play.google.com/store/apps/developer?id=MongForest" target="_blank" rel="noopener">Google Play ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 MongForest</span>
+        <a href="index.html">mongforest.github.io</a>
+      </div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const body = document.body;
-      const root = document.documentElement;
-      const langBtn = document.getElementById("lang-toggle");
-      function setLang(lang) {
-        body.dataset.lang = lang;
-        root.lang = lang;
-        langBtn.textContent = lang === "en" ? "한국어" : "English";
-      }
-      if ((navigator.language || "").toLowerCase().startsWith("ko")) setLang("ko");
-      langBtn.addEventListener("click", function () {
-        setLang(body.dataset.lang === "en" ? "ko" : "en");
-      });
-    })();
-  </script>
+  <script src="site.js"></script>
 </body>
 </html>

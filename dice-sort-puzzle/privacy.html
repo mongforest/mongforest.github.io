@@ -1,106 +1,165 @@
 <!doctype html>
-<html lang="en" data-identity="official">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — Dice Sort | MongForest</title>
+  <meta name="description" content="Privacy Policy for Dice Sort, a mobile puzzle game by MongForest.">
   <link rel="icon" type="image/png" href="../brand/mongforest-logo.png">
-  <link rel="stylesheet" href="../studio.css">
-  <style>
-    :root { --mf-logo-light: url("../brand/mongforest-logo-transparent.png"); --mf-logo-dark: var(--mf-logo-light); }
-    .policy-wrap { max-width: 46rem; }
-    .policy-body p { margin-top: .85rem; }
-    .policy-body ul { margin-top: .85rem; padding-left: 1.25rem; }
-    .policy-body li { padding: .3rem 0; }
-    .policy-footer {
-      border-top: 1px solid var(--line);
-      padding-top: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .75rem;
-      color: var(--muted);
-      font-size: var(--mf-label);
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../site.css">
 </head>
-<body class="mf-page">
-  <header class="mf-masthead">
-    <div class="mf-top">
-      <a class="mf-brand" href="../index.html" aria-label="MongForest home">MongForest</a>
-      <nav aria-label="Navigation">
-        <a href="../index.html">← MongForest Home</a>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-link" href="../index.html" aria-label="MongForest Home">
+        <span class="brand-badge">
+          <img src="../brand/mongforest-logo-transparent.png" width="1440" height="960" alt="MongForest">
+        </span>
+        <span class="brand-word">MongForest</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="../index.html">Home</a>
         <a href="../terms.html">Terms of Service</a>
-        <a href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a>
+        <a href="../brick-sort/privacy.html">Privacy (Block Sort Factory)</a>
       </nav>
-    </div>
-    <div class="mf-intro">
-      <h1>Privacy Policy — Dice Sort</h1>
-      <p>Last updated: 2026-08-09</p>
+
+      <div class="nav-controls">
+        <button type="button" id="theme-toggle" class="pill-toggle icon-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+        <button type="button" id="menu-toggle" class="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="policy-wrap policy-body">
-    <section class="mf-section">
-      <p>MongForest ("we") operates the mobile game Dice Sort (the "Game"). This policy explains what
-      data the Game collects and how it is used.</p>
-    </section>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="../index.html">← MongForest Home</a>
+    <a href="../terms.html">Terms of Service</a>
+    <a href="../brick-sort/privacy.html">Privacy Policy — Block Sort Factory</a>
+  </nav>
 
-    <section class="mf-section">
-      <h2>Data We Collect</h2>
-      <p>The Game itself does not require an account and does not collect your name, email address,
-      contacts, or precise location. The following third-party services are used and may collect data
-      as described in their own policies:</p>
-      <ul>
-        <li><strong>Google AdMob</strong> (advertising) — advertising ID, device information, and ad
-        interaction data, used to serve ads. This data is shared with advertising partners.
-        See: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
-        <li><strong>Firebase Analytics</strong> (analytics) — app interaction events (e.g., level
-        progress) and device information, used to understand how the Game is played.
-        See: <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></li>
-        <li><strong>Firebase Crashlytics</strong> (stability) — crash logs and device information, used
-        to diagnose and fix crashes.</li>
-        <li><strong>Google Play Billing</strong> (purchases) — purchase history, used to provide
-        purchased features (e.g., ad removal).</li>
-      </ul>
-    </section>
+  <section class="legal-hero">
+    <div class="container" style="max-width:820px;">
+      <a class="legal-breadcrumb" href="../index.html">← Back to MongForest</a>
+      <h1>Privacy Policy — Dice Sort</h1>
+      <p class="legal-meta">Last updated: 2026-08-09</p>
+    </div>
+  </section>
 
-    <section class="mf-section">
-      <h2>Consent</h2>
-      <p>Where required by law (e.g., EEA/UK), the Game shows a consent form (Google UMP) before
-      personalized ads are served, and analytics collection follows your consent choice. You can change
-      your choice via the in-game privacy options where available.</p>
-    </section>
+  <main class="legal-main">
+    <div class="container">
+      <article class="legal-card">
+        <section class="legal-section">
+          <p>MongForest ("we") operates the mobile game Dice Sort (the "Game"). This policy explains what
+          data the Game collects and how it is used.</p>
+        </section>
 
-    <section class="mf-section">
-      <h2>Children</h2>
-      <p>The Game is not directed at children under 13. We do not knowingly collect personal
-      information from children under 13.</p>
-    </section>
+        <section class="legal-section">
+          <h2>Data We Collect</h2>
+          <p>The Game itself does not require an account and does not collect your name, email address,
+          contacts, or precise location. The following third-party services are used and may collect data
+          as described in their own policies:</p>
+          <ul>
+            <li><strong>Google AdMob</strong> (advertising) — advertising ID, device information, and ad
+            interaction data, used to serve ads. This data is shared with advertising partners.
+            See: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+            <li><strong>Firebase Analytics</strong> (analytics) — app interaction events (e.g., level
+            progress) and device information, used to understand how the Game is played.
+            See: <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></li>
+            <li><strong>Firebase Crashlytics</strong> (stability) — crash logs and device information, used
+            to diagnose and fix crashes.</li>
+            <li><strong>Google Play Billing</strong> (purchases) — purchase history, used to provide
+            purchased features (e.g., ad removal).</li>
+          </ul>
+        </section>
 
-    <section class="mf-section">
-      <h2>Game Progress</h2>
-      <p>Your game progress is stored locally on your device (and in your device's standard app backup,
-      if enabled). We do not operate servers that store your progress, and we cannot recover progress
-      lost from a device.</p>
-    </section>
+        <section class="legal-section">
+          <h2>Consent</h2>
+          <p>Where required by law (e.g., EEA/UK), the Game shows a consent form (Google UMP) before
+          personalized ads are served, and analytics collection follows your consent choice. You can change
+          your choice via the in-game privacy options where available.</p>
+        </section>
 
-    <section class="mf-section">
-      <h2>Data Deletion</h2>
-      <p>The Game creates no account. Uninstalling the Game removes locally stored progress. To request
-      deletion of data held by the third-party services above, or for any privacy question, contact us
-      at: <strong>mongforest.help@gmail.com</strong></p>
-    </section>
+        <section class="legal-section">
+          <h2>Children</h2>
+          <p>The Game is not directed at children under 13. We do not knowingly collect personal
+          information from children under 13.</p>
+        </section>
 
-    <section class="mf-section">
-      <h2>Changes</h2>
-      <p>We may update this policy; the latest version will always be available at this URL.</p>
-    </section>
+        <section class="legal-section">
+          <h2>Game Progress</h2>
+          <p>Your game progress is stored locally on your device (and in your device's standard app backup,
+          if enabled). We do not operate servers that store your progress, and we cannot recover progress
+          lost from a device.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Data Deletion</h2>
+          <p>The Game creates no account. Uninstalling the Game removes locally stored progress. To request
+          deletion of data held by the third-party services above, or for any privacy question, contact us
+          at: <strong>mongforest.help@gmail.com</strong></p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Changes</h2>
+          <p>We may update this policy; the latest version will always be available at this URL.</p>
+        </section>
+      </article>
+    </div>
   </main>
 
-  <footer class="policy-footer">
-    <span>© 2026 MongForest</span>
-    <a href="../index.html">mongforest.github.io</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../brand/mongforest-logo-transparent.png" width="1440" height="960" alt="MongForest">
+          <p>Independent mobile puzzle studio crafting clean, tactile logic games.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#games">Games</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="../terms.html">Terms of Service</a></li>
+            <li><a href="../brick-sort/privacy.html">Privacy Policy (Block Sort Factory)</a></li>
+            <li><a href="privacy.html">Privacy Policy (Dice Sort)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a></li>
+            <li><a href="https://play.google.com/store/apps/developer?id=MongForest" target="_blank" rel="noopener">Google Play ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 MongForest</span>
+        <a href="../index.html">mongforest.github.io</a>
+      </div>
+    </div>
   </footer>
+
+  <script src="../site.js"></script>
 </body>
 </html>
