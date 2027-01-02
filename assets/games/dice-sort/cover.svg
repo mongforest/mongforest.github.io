@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" fill="none">
+  <defs>
+    <linearGradient id="tube-bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+      <stop offset="50%" stop-color="rgba(10,36,28,0.45)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.16)"/>
+    </linearGradient>
+  </defs>
+  <!-- Three sleek sorting tubes -->
+  <rect x="64" y="26" width="52" height="122" rx="16" fill="url(#tube-bg)" stroke="rgba(170,240,215,0.45)" stroke-width="2"/>
+  <rect x="134" y="26" width="52" height="122" rx="16" fill="url(#tube-bg)" stroke="rgba(170,240,215,0.45)" stroke-width="2"/>
+  <rect x="204" y="26" width="52" height="122" rx="16" fill="url(#tube-bg)" stroke="rgba(170,240,215,0.45)" stroke-width="2"/>
+  <!-- Tube 1: Mint dice stack -->
+  <g transform="translate(72 106)">
+    <rect width="36" height="34" rx="9" fill="#46E6AE" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+    <circle cx="11" cy="11" r="2.8" fill="#0B3B2B"/><circle cx="25" cy="11" r="2.8" fill="#0B3B2B"/>
+    <circle cx="11" cy="23" r="2.8" fill="#0B3B2B"/><circle cx="25" cy="23" r="2.8" fill="#0B3B2B"/>
+  </g>
+  <g transform="translate(72 68)">
+    <rect width="36" height="34" rx="9" fill="#46E6AE" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+    <circle cx="11" cy="11" r="2.8" fill="#0B3B2B"/><circle cx="25" cy="11" r="2.8" fill="#0B3B2B"/>
+    <circle cx="11" cy="23" r="2.8" fill="#0B3B2B"/><circle cx="25" cy="23" r="2.8" fill="#0B3B2B"/>
+  </g>
+  <!-- Tube 2: Sunny yellow stack + floating top die -->
+  <g transform="translate(142 106)">
+    <rect width="36" height="34" rx="9" fill="#FFD13B" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+    <circle cx="18" cy="17" r="3.4" fill="#633D00"/>
+  </g>
+  <g transform="translate(142 68)">
+    <rect width="36" height="34" rx="9" fill="#FFD13B" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+    <circle cx="12" cy="12" r="2.8" fill="#633D00"/><circle cx="24" cy="22" r="2.8" fill="#633D00"/>
+  </g>
+  <g transform="translate(142 12) rotate(-6 18 17)">
+    <rect width="36" height="34" rx="9" fill="#FFD13B" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="11" cy="11" r="2.6" fill="#633D00"/><circle cx="18" cy="17" r="2.6" fill="#633D00"/><circle cx="25" cy="23" r="2.6" fill="#633D00"/>
+  </g>
+  <!-- Tube 3: Coral stack -->
+  <g transform="translate(212 106)">
+    <rect width="36" height="34" rx="9" fill="#FF725C" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+    <circle cx="12" cy="11" r="2.6" fill="#FFF"/><circle cx="24" cy="11" r="2.6" fill="#FFF"/>
+    <circle cx="18" cy="17" r="2.6" fill="#FFF"/>
+    <circle cx="12" cy="23" r="2.6" fill="#FFF"/><circle cx="24" cy="23" r="2.6" fill="#FFF"/>
+  </g>
+  <g transform="translate(212 68)">
+    <rect width="36" height="34" rx="9" fill="#FF725C" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+    <circle cx="12" cy="11" r="2.6" fill="#FFF"/><circle cx="24" cy="11" r="2.6" fill="#FFF"/>
+    <circle cx="18" cy="17" r="2.6" fill="#FFF"/>
+    <circle cx="12" cy="23" r="2.6" fill="#FFF"/><circle cx="24" cy="23" r="2.6" fill="#FFF"/>
+  </g>
+</svg>

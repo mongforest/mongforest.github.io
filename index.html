@@ -3,692 +3,285 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MongForest — Casual Mobile Puzzle Studio</title>
-  <meta name="description" content="MongForest is an independent mobile puzzle studio crafting clean, tactile casual puzzle games — Block Sort Factory, Dice Sort Puzzle, and Dice Sort.">
-  <meta property="og:title" content="MongForest — Casual Mobile Puzzle Studio">
-  <meta property="og:description" content="Small clues that grow into a bigger picture. Tactile casual mobile puzzle games crafted by MongForest.">
+  <title>MongForest — Mobile Puzzle Games</title>
+  <meta name="description" content="Explore mobile puzzle games from MongForest. Play Dice Sort Puzzle on Android, preview Block Sort Factory and get help with our games.">
+  <link rel="canonical" href="https://mongforest.com/">
+  <meta property="og:title" content="MongForest — Mobile Puzzle Games">
+  <meta property="og:description" content="Little puzzles. Big smiles. Discover our mobile games and meet the studio behind them.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mongforest.com/">
   <meta property="og:image" content="https://mongforest.com/brand/mongforest-logo.png">
   <link rel="icon" type="image/png" href="brand/mongforest-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="site.css">
+  <script>
+    // Set preferences before first paint, including when storage is unavailable.
+    const root = document.documentElement;
+    root.lang = /^ko\b/i.test(navigator.language) ? 'ko' : 'en';
+    try {
+      const saved = localStorage.getItem('mf-lang');
+      if (saved === 'en' || saved === 'ko') root.lang = saved;
+      if (localStorage.getItem('mf-theme') === 'dark') root.dataset.theme = 'dark';
+    } catch {}
+    root.classList.add('js');
+  </script>
+  <script defer src="site.js"></script>
 </head>
-<body data-lang="en">
-  <!-- Sticky Frosted Navigation -->
+<body class="home" id="top">
+  <a class="skip" href="#main"><span class="lang-en">Skip to content</span><span class="lang-ko">본문 바로가기</span></a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="pictures" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 4-4 3 3 6-6 4 4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m3 2 11 10L3 22z" fill="#38b8ff"/><path d="m3 2 14 8-3 2z" fill="#45da86"/><path d="m3 22 11-10 3 2z" fill="#ff5860"/><path d="m14 12 3-2 3.6 2-3.6 2z" fill="#ffcd41"/></symbol>
+    <symbol id="star" viewBox="0 0 34 38"><path fill="currentColor" d="M15 2q2-4 4 0c2 11 3 12 13 15q4 2 0 4C22 24 21 25 19 36q-2 4-4 0C13 25 12 24 2 21q-4-2 0-4C12 14 13 13 15 2Z"/></symbol>
+    <symbol id="cloud" viewBox="0 0 155 60"><path fill="currentColor" d="M0 53q0-12 25-15A23 23 0 0 1 55 24C68-13 119-4 120 34q21-4 24 11 11 1 11 8C155 62 1 62 0 53Z"/></symbol>
+  </svg>
+
   <header class="site-nav">
     <div class="container nav-inner">
-      <a class="brand-link" href="index.html" aria-label="MongForest Home">
-        <span class="brand-badge">
-          <img src="brand/mongforest-logo-transparent.png" width="1440" height="960" alt="MongForest">
-        </span>
+      <a href="#top" class="brand-link">
+        <span class="brand-badge"><img src="brand/mongforest-logo-transparent.png" width="1242" height="1037" alt=""></span>
         <span class="brand-word">MongForest</span>
       </a>
-
-      <nav class="nav-links" aria-label="Primary navigation">
+      <nav class="nav-links" id="main-nav" aria-label="Main navigation" data-label-ko="주 메뉴">
         <a href="#games"><span class="lang-en">Games</span><span class="lang-ko">게임</span></a>
-        <a href="#studio"><span class="lang-en">About</span><span class="lang-ko">스튜디오</span></a>
-        <a href="#support"><span class="lang-en">Support</span><span class="lang-ko">지원 · 정책</span></a>
+        <a href="#studio"><span class="lang-en">About Us</span><span class="lang-ko">스튜디오</span></a>
+        <a href="#support"><span class="lang-en">Support</span><span class="lang-ko">고객지원</span></a>
+        <a href="#contact"><span class="lang-en">Contact</span><span class="lang-ko">문의하기</span></a>
       </nav>
-
       <div class="nav-controls">
-        <button type="button" id="lang-toggle" class="pill-toggle" aria-label="한국어로 전환">한국어</button>
-        <button type="button" id="theme-toggle" class="pill-toggle icon-toggle" aria-label="Switch to dark mode" aria-pressed="false">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-          </svg>
+        <label class="language">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+          <span aria-hidden="true"><span class="lang-ko">한국어</span><span class="lang-en">English</span></span>
+          <svg class="icon caret" aria-hidden="true"><use href="#chevron"/></svg>
+          <select id="language" aria-label="Language" data-label-ko="언어 선택">
+            <option value="en" lang="en">English</option>
+            <option value="ko" lang="ko">한국어</option>
+          </select>
+        </label>
+        <button type="button" id="theme-toggle" class="icon-toggle" aria-label="Dark mode" data-label-ko="어두운 모드" aria-pressed="false">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M5 5l1.4 1.4m11.2 11.2L19 19M2 12h2m16 0h2M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
         </button>
-        <a class="nav-cta" href="https://play.google.com/store/apps/developer?id=MongForest" target="_blank" rel="noopener">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M3.6 2.3c-.4.4-.6 1-.6 1.7v16c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1.7zm12 12.2-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0zm-11.2 8.2 10.1-5.7-2.2-2.2-7.9 7.9zm0-21.4 7.9 7.9 2.2-2.2L4.4 1.3z"/>
-          </svg>
-          <span>Google Play</span>
-        </a>
-        <button type="button" id="menu-toggle" class="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Menu" data-label-ko="메뉴">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
-    <a href="#games"><span class="lang-en">Games</span><span class="lang-ko">게임</span></a>
-    <a href="#studio"><span class="lang-en">About Studio</span><span class="lang-ko">스튜디오 소개</span></a>
-    <a href="#support"><span class="lang-en">Support &amp; Legal</span><span class="lang-ko">지원 및 정책</span></a>
-    <a href="https://play.google.com/store/apps/developer?id=MongForest" target="_blank" rel="noopener">
-      <span class="lang-en">Google Play Store ↗</span><span class="lang-ko">Google Play 스토어 ↗</span>
-    </a>
-  </nav>
-
-  <main>
-    <!-- Bright & Playful Split Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-deco hero-deco-1" aria-hidden="true"></div>
-      <div class="hero-deco hero-deco-2" aria-hidden="true"></div>
-      <div class="hero-deco hero-deco-3" aria-hidden="true"></div>
-
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-eyebrow">
-            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-            <span class="lang-en">Independent Mobile Puzzle Studio</span>
-            <span class="lang-ko">독립 모바일 퍼즐 스튜디오</span>
-          </div>
-
-          <h1 id="hero-title">
-            <span class="lang-en">Clever puzzles,<br>pure <span class="accent-word">tactile joy.</span></span>
-            <span class="lang-ko">손끝에서 완성되는<br><span class="accent-word">명쾌한 퍼즐</span>의 즐거움.</span>
+  <main id="main">
+    <section class="hero" aria-labelledby="welcome">
+      <div class="sky" aria-hidden="true">
+        <svg class="cloud"><use href="#cloud"/></svg><svg class="cloud"><use href="#cloud"/></svg>
+        <svg class="cloud"><use href="#cloud"/></svg><svg class="cloud"><use href="#cloud"/></svg>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1 id="welcome">
+            <span class="lang-en">Little puzzles.<br><em>Big smiles.</em></span>
+            <span class="lang-ko">작은 퍼즐,<br><em>큰 즐거움.</em></span>
+            <svg class="rays" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30 12 6Q16 0 21 6L10 31Q6 35 4 30M16 36 38 17Q48 14 45 24L20 40Q15 41 16 36M25 45 42 39Q49 40 47 46L26 48Q23 48 25 45"/></svg>
           </h1>
-
-          <p class="hero-lead">
-            <span class="lang-en">Small clues that grow into a bigger picture. MongForest crafts bright, fair, and unhurried mobile puzzles built for everyday one-handed play.</span>
-            <span class="lang-ko">작은 단서가 숲처럼 큰 그림이 되는 퍼즐. MongForest는 명쾌한 규칙과 정직한 추리, 편안한 한 손 조작에 집중한 캐주얼 모바일 퍼즐을 만듭니다.</span>
+          <p>
+            <span class="lang-en">We’re MongForest, an independent studio making mobile puzzle games for everyday breaks.</span>
+            <span class="lang-ko">몽포레스트는 잠깐의 휴식 시간에 가볍게 즐길 수 있는 모바일 퍼즐 게임을 만듭니다.</span>
           </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#games">
-              <span class="lang-en">Explore Our Games</span>
-              <span class="lang-ko">게임 둘러보기</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7"/>
-              </svg>
-            </a>
-            <a class="btn btn-secondary" href="https://play.google.com/store/apps/developer?id=MongForest" target="_blank" rel="noopener">
-              <span class="lang-en">Google Play Store ↗</span>
-              <span class="lang-ko">Google Play 스토어 ↗</span>
-            </a>
-          </div>
-
-          <ul class="hero-chips">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span class="lang-en">One-Hand Portrait Play</span>
-              <span class="lang-ko">편안한 한 손 세로 플레이</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span class="lang-en">Zero Timer Pressure</span>
-              <span class="lang-ko">시간 압박 없는 몰입</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span class="lang-en">Solver-Verified Stages</span>
-              <span class="lang-ko">검증된 정직한 퍼즐</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="hero-stage">
-          <div class="hero-stage-glow" aria-hidden="true"></div>
-
-          <div class="float-crest" aria-hidden="true">
-            <img src="brand/mongforest-logo-transparent.png" width="1440" height="960" alt="">
-          </div>
-
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <img
-                src="assets/games/brick-sort/hero-en.webp"
-                data-src-en="assets/games/brick-sort/hero-en.webp"
-                data-src-ko="assets/games/brick-sort/hero-ko.webp"
-                width="540"
-                height="960"
-                alt="Block Sort Factory in-game puzzle board">
-            </div>
-          </div>
-
-          <a class="float-game-chip" href="#block-sort-factory">
-            <img src="assets/games/brick-sort/icon.webp" width="512" height="512" alt="Block Sort Factory icon">
-            <div>
-              <strong>Block Sort Factory</strong>
-              <span class="lang-en">Featured · Coming Soon →</span>
-              <span class="lang-ko">대표 신작 · 출시 준비 중 →</span>
-            </div>
+          <a class="action" href="#games">
+            <span class="lang-en">Explore our games</span><span class="lang-ko">게임 둘러보기</span>
+            <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
           </a>
         </div>
+        <div class="island" aria-hidden="true">
+          <img src="assets/island.webp" width="1448" height="1158"
+               srcset="assets/island-small.webp 760w, assets/island.webp 1448w"
+               sizes="(max-width: 700px) 92vw, (max-width: 1300px) 50vw, 680px" alt="" fetchpriority="high">
+        </div>
       </div>
+      <svg class="bank" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" opacity=".55" d="M0 12Q90 7 125 68Q198 34 254 83Q335 59 387 105Q513 78 596 110L842 117Q901 90 982 104Q1026 62 1114 85Q1171 38 1240 68Q1291 6 1367 36Q1412 0 1440 4V130H0Z"/>
+        <path fill="currentColor" d="M0 49Q75 26 133 92Q211 61 296 106Q372 89 433 116Q513 102 588 122Q694 107 795 123Q872 100 953 116Q1024 82 1132 106Q1198 67 1267 86Q1356 19 1440 52V130H0Z"/>
+      </svg>
     </section>
 
-    <!-- Games Showcase Band -->
-    <section class="band band-soft" id="games" aria-labelledby="games-title">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker">
-              <span class="lang-en">Our Portfolio</span>
-              <span class="lang-ko">게임 라인업</span>
-            </span>
-            <h2 id="games-title">
-              <span class="lang-en">Games crafted to snap into place</span>
-              <span class="lang-ko">딱 맞아떨어지는 손맛의 퍼즐 게임</span>
-            </h2>
+    <section id="games" class="container games" aria-labelledby="games-title">
+      <h2 id="games-title" class="spark-title">
+        <svg aria-hidden="true"><use href="#star"/></svg>
+        <span class="lang-en">Our Games</span><span class="lang-ko">게임 소개</span>
+        <svg aria-hidden="true"><use href="#star"/></svg>
+      </h2>
+      <div class="game-list">
+        <article id="dice-sort-puzzle" class="game">
+          <div class="cover cover-dice">
+            <img src="assets/games/dice-sort-puzzle/cover.svg" width="320" height="170" alt="">
           </div>
-          <p>
-            <span class="lang-en">Easy to grasp on the very first tap, yet deep enough to reward careful thinking across every stage.</span>
-            <span class="lang-ko">첫 터치에 규칙이 바로 이해되면서도, 스테이지마다 생각하는 재미가 깊어지는 Android 퍼즐 타이틀입니다.</span>
-          </p>
-        </div>
-
-        <!-- Flagship Featured Card: Block Sort Factory -->
-        <article class="featured-game reveal" id="block-sort-factory">
-          <div class="featured-info">
-            <div class="featured-head">
-              <img class="game-icon-lg" src="assets/games/brick-sort/icon.webp" width="512" height="512" alt="Block Sort Factory app icon">
-              <div class="featured-title-wrap">
-                <div class="featured-badges">
-                  <span class="badge badge-soon badge-dot">
-                    <span class="lang-en">Coming Soon</span>
-                    <span class="lang-ko">출시 준비 중</span>
-                  </span>
-                  <span class="badge" style="background:rgba(255,255,255,.16);color:#fff;">Android · Puzzle</span>
-                </div>
-                <h3>Block Sort Factory</h3>
-                <p class="featured-sub">
-                  <span class="lang-en">Snap matching colorful bricks and pack every tube</span>
-                  <span class="lang-ko">같은 색 블럭을 붙여 한 통씩 완성하는 팩토리 정렬 퍼즐</span>
-                </p>
-              </div>
-            </div>
-
-            <p class="featured-desc">
-              <span class="lang-en">Move the top bricks from one tube to another. Bricks of the same color snap together when they touch, so your next move carries the whole stack. Plan around wrapped bricks and smooth tiles to pack each tube with a single vibrant color.</span>
-              <span class="lang-ko">통에 섞인 블럭을 맨 위부터 옮겨 보세요. 같은 색이 닿으면 한 덩어리로 착 달라붙어 다음 수에 함께 움직입니다. 포장 블럭과 매끈한 타일의 순서를 계산해 모든 통을 한 가지 색으로 완성하세요.</span>
-            </p>
-
-            <ul class="feature-pills">
-              <li><span class="lang-en">Magnetic Color Snap</span><span class="lang-ko">같은 색 한 덩어리 이동</span></li>
-              <li><span class="lang-en">Wrapped &amp; Smooth Gimmicks</span><span class="lang-ko">포장 블럭 · 기믹</span></li>
-              <li><span class="lang-en">Toy Blister Packs</span><span class="lang-ko">장난감 팩 테마</span></li>
-            </ul>
-
-            <div class="feature-banner-thumb">
-              <img src="assets/games/brick-sort/feature.webp" width="1024" height="500" alt="Block Sort Factory feature graphic with colorful plastic bricks">
-            </div>
-
-            <div class="featured-actions">
-              <a class="btn btn-sunny" href="https://play.google.com/store/apps/developer?id=MongForest" target="_blank" rel="noopener">
-                <span class="lang-en">Follow on Google Play ↗</span>
-                <span class="lang-ko">Google Play에서 보기 ↗</span>
+          <div class="game-body">
+            <span class="status available"><span class="lang-en">Available now</span><span class="lang-ko">출시작</span></span>
+            <h3>Dice Sort Puzzle</h3>
+            <p><span class="lang-en">Match dice by color and number. Merge your way up to a star die in every color.</span>
+              <span class="lang-ko">색과 눈의 수가 같은 주사위를 붙여 보세요. 하나씩 합쳐서 색깔마다 별 주사위를 만들면 성공!</span></p>
+            <div class="game-actions">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.mongforest.number.sort.puzzle" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#play"/></svg>Google Play<svg class="icon" aria-hidden="true"><use href="#out"/></svg>
               </a>
-              <a class="btn btn-glass" href="brick-sort/privacy.html">
-                <span class="lang-en">Privacy Policy</span>
-                <span class="lang-ko">개인정보처리방침</span>
+              <a class="screens" data-gallery="dice" href="assets/games/dice-sort-puzzle/01.webp">
+                <svg class="icon" aria-hidden="true"><use href="#pictures"/></svg>
+                <span class="lang-en">Screenshots</span><span class="lang-ko">게임 화면</span><span class="sr-only"> Dice Sort Puzzle</span>
               </a>
-            </div>
-          </div>
-
-          <div class="featured-media">
-            <div class="gallery-stage">
-              <div class="gallery-viewer">
-                <button type="button" id="bsf-prev" class="gallery-arrow" aria-label="Previous screenshot">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                </button>
-                <div class="gallery-phone">
-                  <img id="bsf-shot" src="assets/games/brick-sort/en/01.webp" width="540" height="960" alt="Block Sort Factory gameplay screenshot 1: Move the top brick">
-                </div>
-                <button type="button" id="bsf-next" class="gallery-arrow" aria-label="Next screenshot">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                </button>
-              </div>
-
-              <div class="gallery-steps" role="group" aria-label="Block Sort Factory screenshots">
-                <button type="button" class="gallery-step is-active"
-                  data-en="assets/games/brick-sort/en/01.webp"
-                  data-ko="assets/games/brick-sort/ko/01.webp"
-                  data-alt-en="Block Sort Factory screenshot 1: Move the top brick"
-                  data-alt-ko="Block Sort Factory 스크린샷 1: 맨 위 블럭을 옮기세요"
-                  aria-pressed="true">
-                  <span class="lang-en">01 Move</span><span class="lang-ko">01 옮기기</span>
-                </button>
-                <button type="button" class="gallery-step"
-                  data-en="assets/games/brick-sort/en/02.webp"
-                  data-ko="assets/games/brick-sort/ko/02.webp"
-                  data-alt-en="Block Sort Factory screenshot 2: Snap matching colors together"
-                  data-alt-ko="Block Sort Factory 스크린샷 2: 같은 색을 붙이세요"
-                  aria-pressed="false">
-                  <span class="lang-en">02 Snap</span><span class="lang-ko">02 붙이기</span>
-                </button>
-                <button type="button" class="gallery-step"
-                  data-en="assets/games/brick-sort/en/03.webp"
-                  data-ko="assets/games/brick-sort/ko/03.webp"
-                  data-alt-en="Block Sort Factory screenshot 3: Fill a tube with one color"
-                  data-alt-ko="Block Sort Factory 스크린샷 3: 한 통을 한 색으로 채우세요"
-                  aria-pressed="false">
-                  <span class="lang-en">03 Fill</span><span class="lang-ko">03 완성</span>
-                </button>
-                <button type="button" class="gallery-step"
-                  data-en="assets/games/brick-sort/en/04.webp"
-                  data-ko="assets/games/brick-sort/ko/04.webp"
-                  data-alt-en="Block Sort Factory screenshot 4: Unwrap bricks at the top"
-                  data-alt-ko="Block Sort Factory 스크린샷 4: 맨 위에서 포장 블럭을 여세요"
-                  aria-pressed="false">
-                  <span class="lang-en">04 Unwrap</span><span class="lang-ko">04 기믹</span>
-                </button>
-              </div>
             </div>
           </div>
         </article>
-
-        <!-- Secondary Titles 2-Column Grid -->
-        <div class="games-grid">
-          <!-- Card 1: Dice Sort Puzzle (Live) -->
-          <article class="game-card reveal">
-            <div class="game-banner game-banner-coral">
-              <span class="badge badge-live badge-dot game-banner-badge">
-                <span class="lang-en">Live on Play</span>
-                <span class="lang-ko">출시됨</span>
-              </span>
-              <!-- Glossy Tactile Color Dice Artwork -->
-              <svg viewBox="0 0 320 170" fill="none" role="img" aria-label="Colorful glossy dice illustration">
-                <defs>
-                  <linearGradient id="die-red" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FF7868"/>
-                    <stop offset="100%" stop-color="#E63935"/>
-                  </linearGradient>
-                  <linearGradient id="die-blue" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#4DB5FF"/>
-                    <stop offset="100%" stop-color="#1E6EEB"/>
-                  </linearGradient>
-                  <linearGradient id="die-yellow" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFE66D"/>
-                    <stop offset="100%" stop-color="#F5A600"/>
-                  </linearGradient>
-                  <linearGradient id="die-mint" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#60F2BE"/>
-                    <stop offset="100%" stop-color="#0EA874"/>
-                  </linearGradient>
-                </defs>
-                <!-- Soft shadow ellipse -->
-                <ellipse cx="160" cy="146" rx="112" ry="14" fill="rgba(125,35,10,0.22)"/>
-                <!-- Back left blue die -->
-                <g transform="translate(46 46) rotate(-11 32 32)">
-                  <rect x="0" y="6" width="64" height="64" rx="16" fill="#134DB0"/>
-                  <rect x="0" y="0" width="64" height="64" rx="16" fill="url(#die-blue)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
-                  <rect x="7" y="5" width="50" height="14" rx="7" fill="rgba(255,255,255,0.24)"/>
-                  <circle cx="20" cy="20" r="5.5" fill="#FFFFFF"/>
-                  <circle cx="44" cy="20" r="5.5" fill="#FFFFFF"/>
-                  <circle cx="20" cy="44" r="5.5" fill="#FFFFFF"/>
-                  <circle cx="44" cy="44" r="5.5" fill="#FFFFFF"/>
-                </g>
-                <!-- Back right mint die -->
-                <g transform="translate(210 48) rotate(12 32 32)">
-                  <rect x="0" y="6" width="64" height="64" rx="16" fill="#09734E"/>
-                  <rect x="0" y="0" width="64" height="64" rx="16" fill="url(#die-mint)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
-                  <rect x="7" y="5" width="50" height="14" rx="7" fill="rgba(255,255,255,0.28)"/>
-                  <circle cx="20" cy="20" r="5.2" fill="#0B3B2B"/>
-                  <circle cx="32" cy="32" r="5.2" fill="#0B3B2B"/>
-                  <circle cx="44" cy="44" r="5.2" fill="#0B3B2B"/>
-                </g>
-                <!-- Center red hero die -->
-                <g transform="translate(116 56) rotate(-4 38 38)">
-                  <rect x="0" y="8" width="76" height="76" rx="19" fill="#B52220"/>
-                  <rect x="0" y="0" width="76" height="76" rx="19" fill="url(#die-red)" stroke="rgba(255,255,255,0.5)" stroke-width="2.2"/>
-                  <rect x="9" y="6" width="58" height="16" rx="8" fill="rgba(255,255,255,0.26)"/>
-                  <circle cx="22" cy="22" r="6" fill="#FFFFFF"/>
-                  <circle cx="54" cy="22" r="6" fill="#FFFFFF"/>
-                  <circle cx="38" cy="38" r="6" fill="#FFFFFF"/>
-                  <circle cx="22" cy="54" r="6" fill="#FFFFFF"/>
-                  <circle cx="54" cy="54" r="6" fill="#FFFFFF"/>
-                </g>
-                <!-- Top floating yellow die -->
-                <g transform="translate(154 14) rotate(9 31 31)">
-                  <rect x="0" y="6" width="62" height="62" rx="16" fill="#BA7B00"/>
-                  <rect x="0" y="0" width="62" height="62" rx="16" fill="url(#die-yellow)" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
-                  <rect x="8" y="5" width="46" height="13" rx="6.5" fill="rgba(255,255,255,0.34)"/>
-                  <circle cx="19" cy="18" r="4.8" fill="#593500"/>
-                  <circle cx="43" cy="18" r="4.8" fill="#593500"/>
-                  <circle cx="19" cy="31" r="4.8" fill="#593500"/>
-                  <circle cx="43" cy="31" r="4.8" fill="#593500"/>
-                  <circle cx="19" cy="44" r="4.8" fill="#593500"/>
-                  <circle cx="43" cy="44" r="4.8" fill="#593500"/>
-                </g>
-              </svg>
+        <article id="block-sort-factory" class="game">
+          <div class="cover cover-brick">
+            <img src="assets/games/brick-sort/feature.webp" width="1024" height="500" alt="">
+          </div>
+          <div class="game-body">
+            <span class="status"><span class="lang-en">In development</span><span class="lang-ko">개발 중</span></span>
+            <h3>Block Sort Factory</h3>
+            <p><span class="lang-en">Move the top brick. Matching colors snap together and travel as a stack. Sort each tube into a single color.</span>
+              <span class="lang-ko">맨 위 블록을 옮기면 같은 색끼리 착 붙어 함께 움직여요. 한 통에 한 가지 색만 남겨 보세요.</span></p>
+            <div class="game-actions">
+              <a class="screens" data-gallery="bricks" href="assets/games/brick-sort/en/01.webp" data-href-ko="assets/games/brick-sort/ko/01.webp">
+                <svg class="icon" aria-hidden="true"><use href="#pictures"/></svg>
+                <span class="lang-en">Preview game</span><span class="lang-ko">게임 미리보기</span><span class="sr-only"> Block Sort Factory</span>
+              </a>
             </div>
-
-            <div class="game-card-body">
-              <div class="game-card-header">
-                <div class="game-squircle game-squircle-coral" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="3" width="18" height="18" rx="4.5" stroke="currentColor" stroke-width="2"/>
-                    <circle cx="8.5" cy="8.5" r="1.7" fill="currentColor"/>
-                    <circle cx="15.5" cy="8.5" r="1.7" fill="currentColor"/>
-                    <circle cx="12" cy="12" r="1.7" fill="currentColor"/>
-                    <circle cx="8.5" cy="15.5" r="1.7" fill="currentColor"/>
-                    <circle cx="15.5" cy="15.5" r="1.7" fill="currentColor"/>
-                  </svg>
-                </div>
-                <div>
-                  <h3>Dice Sort Puzzle</h3>
-                  <p class="game-meta">Android · Color &amp; Number Puzzle</p>
-                </div>
-              </div>
-
-              <p class="game-desc">
-                <span class="lang-en">Combine color matching and number merging on a compact dice board. Line up matching colors and values thoughtfully and clear stages at your own relaxed pace.</span>
-                <span class="lang-ko">색상 정렬과 숫자 합치기를 결합한 주사위 퍼즐입니다. 같은 색과 숫자의 주사위를 나란히 배치해 단계별로 합치며 여유롭게 두뇌를 풀어 보세요.</span>
-              </p>
-
-              <div class="game-card-footer">
-                <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.mongforest.number.sort.puzzle" target="_blank" rel="noopener">
-                  <span class="lang-en">Get on Google Play ↗</span>
-                  <span class="lang-ko">Google Play에서 설치 ↗</span>
-                </a>
-              </div>
+          </div>
+        </article>
+        <article id="dice-sort" class="game">
+          <div class="cover cover-sort">
+            <img src="assets/games/dice-sort/cover.svg" width="320" height="170" alt="">
+          </div>
+          <div class="game-body">
+            <span class="status"><span class="lang-en">In development</span><span class="lang-ko">개발 중</span></span>
+            <h3>Dice Sort</h3>
+            <p><span class="lang-en">A new take on sorting dice, with no timer. Take a moment to plan where the next die should go.</span>
+              <span class="lang-ko">시간 제한 없이 즐기는 새로운 주사위 정렬 퍼즐이에요. 다음 주사위를 어디로 옮길지 천천히 생각해 보세요.</span></p>
+            <div class="game-actions">
+              <a class="text-link" href="dice-sort-puzzle/privacy.html">
+                <span class="lang-en">Privacy policy</span><span class="lang-ko">개인정보처리방침 (영문)</span>
+                <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+              </a>
             </div>
-          </article>
+          </div>
+        </article>
+      </div>
+    </section>
 
-          <!-- Card 2: Dice Sort (Coming Soon) -->
-          <article class="game-card reveal">
-            <div class="game-banner game-banner-emerald">
-              <span class="badge badge-soon badge-dot game-banner-badge">
-                <span class="lang-en">Coming Soon</span>
-                <span class="lang-ko">출시 준비 중</span>
-              </span>
-              <!-- Glossy Tactile Dice Tubes Artwork -->
-              <svg viewBox="0 0 320 170" fill="none" role="img" aria-label="Sorted colorful dice inside puzzle tubes">
-                <defs>
-                  <linearGradient id="tube-bg" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
-                    <stop offset="50%" stop-color="rgba(10,36,28,0.45)"/>
-                    <stop offset="100%" stop-color="rgba(255,255,255,0.16)"/>
-                  </linearGradient>
-                </defs>
-                <!-- Three sleek sorting tubes -->
-                <rect x="64" y="26" width="52" height="122" rx="16" fill="url(#tube-bg)" stroke="rgba(170,240,215,0.45)" stroke-width="2"/>
-                <rect x="134" y="26" width="52" height="122" rx="16" fill="url(#tube-bg)" stroke="rgba(170,240,215,0.45)" stroke-width="2"/>
-                <rect x="204" y="26" width="52" height="122" rx="16" fill="url(#tube-bg)" stroke="rgba(170,240,215,0.45)" stroke-width="2"/>
-                <!-- Tube 1: Mint dice stack -->
-                <g transform="translate(72 106)">
-                  <rect width="36" height="34" rx="9" fill="#46E6AE" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
-                  <circle cx="11" cy="11" r="2.8" fill="#0B3B2B"/><circle cx="25" cy="11" r="2.8" fill="#0B3B2B"/>
-                  <circle cx="11" cy="23" r="2.8" fill="#0B3B2B"/><circle cx="25" cy="23" r="2.8" fill="#0B3B2B"/>
-                </g>
-                <g transform="translate(72 68)">
-                  <rect width="36" height="34" rx="9" fill="#46E6AE" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
-                  <circle cx="11" cy="11" r="2.8" fill="#0B3B2B"/><circle cx="25" cy="11" r="2.8" fill="#0B3B2B"/>
-                  <circle cx="11" cy="23" r="2.8" fill="#0B3B2B"/><circle cx="25" cy="23" r="2.8" fill="#0B3B2B"/>
-                </g>
-                <!-- Tube 2: Sunny yellow stack + floating top die -->
-                <g transform="translate(142 106)">
-                  <rect width="36" height="34" rx="9" fill="#FFD13B" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
-                  <circle cx="18" cy="17" r="3.4" fill="#633D00"/>
-                </g>
-                <g transform="translate(142 68)">
-                  <rect width="36" height="34" rx="9" fill="#FFD13B" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
-                  <circle cx="12" cy="12" r="2.8" fill="#633D00"/><circle cx="24" cy="22" r="2.8" fill="#633D00"/>
-                </g>
-                <g transform="translate(142 12) rotate(-6 18 17)">
-                  <rect width="36" height="34" rx="9" fill="#FFD13B" stroke="#FFFFFF" stroke-width="2"/>
-                  <circle cx="11" cy="11" r="2.6" fill="#633D00"/><circle cx="18" cy="17" r="2.6" fill="#633D00"/><circle cx="25" cy="23" r="2.6" fill="#633D00"/>
-                </g>
-                <!-- Tube 3: Coral stack -->
-                <g transform="translate(212 106)">
-                  <rect width="36" height="34" rx="9" fill="#FF725C" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
-                  <circle cx="12" cy="11" r="2.6" fill="#FFF"/><circle cx="24" cy="11" r="2.6" fill="#FFF"/>
-                  <circle cx="18" cy="17" r="2.6" fill="#FFF"/>
-                  <circle cx="12" cy="23" r="2.6" fill="#FFF"/><circle cx="24" cy="23" r="2.6" fill="#FFF"/>
-                </g>
-                <g transform="translate(212 68)">
-                  <rect width="36" height="34" rx="9" fill="#FF725C" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
-                  <circle cx="12" cy="11" r="2.6" fill="#FFF"/><circle cx="24" cy="11" r="2.6" fill="#FFF"/>
-                  <circle cx="18" cy="17" r="2.6" fill="#FFF"/>
-                  <circle cx="12" cy="23" r="2.6" fill="#FFF"/><circle cx="24" cy="23" r="2.6" fill="#FFF"/>
-                </g>
-              </svg>
-            </div>
-
-            <div class="game-card-body">
-              <div class="game-card-header">
-                <div class="game-squircle game-squircle-emerald" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="3" width="18" height="18" rx="4.5" stroke="currentColor" stroke-width="2"/>
-                    <circle cx="8.5" cy="8.5" r="1.7" fill="currentColor"/>
-                    <circle cx="12" cy="12" r="1.7" fill="currentColor"/>
-                    <circle cx="15.5" cy="15.5" r="1.7" fill="currentColor"/>
-                  </svg>
-                </div>
-                <div>
-                  <h3>Dice Sort</h3>
-                  <p class="game-meta">Android · Studio Engine Logic Puzzle</p>
-                </div>
-              </div>
-
-              <p class="game-desc">
-                <span class="lang-en">A redesigned sorting puzzle built on the MongForest studio engine—featuring hand-tuned difficulty curves, crisp readability, and zero timer pressure.</span>
-                <span class="lang-ko">MongForest 스튜디오 엔진으로 새롭게 제작 중인 정렬 퍼즐입니다. 정교하게 설계된 난이도 곡선과 높은 가독성, 시간 압박 없는 플레이를 준비하고 있습니다.</span>
-              </p>
-
-              <div class="game-card-footer">
-                <a class="btn btn-secondary" href="dice-sort-puzzle/privacy.html">
-                  <span class="lang-en">Privacy Policy</span>
-                  <span class="lang-ko">개인정보처리방침</span>
-                </a>
-              </div>
-            </div>
-          </article>
+    <section id="studio" class="studio" aria-labelledby="studio-title">
+      <div class="container studio-inner">
+        <div class="studio-copy">
+          <h2 id="studio-title"><span class="lang-en">About MongForest</span><span class="lang-ko">몽포레스트 이야기</span></h2>
+          <p><span class="lang-en">We named our studio after our favorite ice cream flavors. Take a little mint chocolate chip, a scoop of Chocolate Forest and some Almond Bonbon, and you get MongForest.</span>
+            <span class="lang-ko">민트초코, 초코나무숲, 아몬드 봉봉. 우리가 좋아하는 아이스크림 이름에서 조금씩 따와 ‘몽포레스트’라는 이름을 지었어요.</span></p>
+          <p><span class="lang-en">We love the moment a tricky puzzle clicks. We build for that feeling, with rules you can pick up in a few taps and moves worth thinking about.</span>
+            <span class="lang-ko">한참 고민하던 퍼즐이 한 수로 풀리는 순간을 좋아해요. 몇 번만 눌러 봐도 규칙을 알 수 있고, 다음 한 수는 곰곰이 생각하게 되는 게임을 만듭니다.</span></p>
+          <a class="text-link" href="https://play.google.com/store/apps/dev?id=5591089748421260671" target="_blank" rel="noopener">
+            <span class="lang-en">MongForest on Google Play</span><span class="lang-ko">Google Play에서 몽포레스트 보기</span>
+            <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
+          </a>
+        </div>
+        <div class="studio-games" aria-hidden="true">
+          <svg class="star"><use href="#star"/></svg><svg class="star"><use href="#star"/></svg>
+          <img alt="" width="540" height="960" src="assets/games/dice-sort-puzzle/01.webp" loading="lazy">
+          <img alt="" width="540" height="960" src="assets/games/brick-sort/hero-en.webp" data-src-ko="assets/games/brick-sort/hero-ko.webp" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- Studio Craft & Brand Origin Band -->
-    <section class="band" id="studio" aria-labelledby="studio-title">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker">
-              <span class="lang-en">How We Build</span>
-              <span class="lang-ko">제작 원칙</span>
-            </span>
-            <h2 id="studio-title">
-              <span class="lang-en">Focused craft for everyday sessions</span>
-              <span class="lang-ko">매일 가볍게 즐기는 퍼즐의 기본기</span>
-            </h2>
-          </div>
-          <p>
-            <span class="lang-en">Every detail—from tap timing to difficulty pacing—is measured and refined so solving feels calm, fair, and deeply satisfying.</span>
-            <span class="lang-ko">터치 반응부터 난이도 곡선까지 직접 검증해, 차분하면서도 손맛 살아 있는 퍼즐 경험을 만듭니다.</span>
-          </p>
-        </div>
-
-        <div class="craft-grid">
-          <article class="craft-card reveal">
-            <div class="craft-icon craft-icon-mint" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2 2 7l10 5 10-5-10-5z"/>
-                <path d="m2 17 10 5 10-5"/>
-                <path d="m2 12 10 5 10-5"/>
-              </svg>
-            </div>
-            <h3>
-              <span class="lang-en">Clear Rules, Fair Logic</span>
-              <span class="lang-ko">명쾌한 규칙과 정직한 추리</span>
-            </h3>
-            <p>
-              <span class="lang-en">Every mechanic is readable within seconds, and stages are solver-verified so wins reward observation instead of blind trial and error.</span>
-              <span class="lang-ko">몇 초 안에 이해되는 단순한 규칙 위에, 찍기가 아닌 관찰과 추리로 풀리는 스테이지를 솔버로 검증해 담습니다.</span>
-            </p>
-          </article>
-
-          <article class="craft-card reveal">
-            <div class="craft-icon craft-icon-sky" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="6" y="2" width="12" height="20" rx="3"/>
-                <path d="M12 18h.01"/>
-              </svg>
-            </div>
-            <h3>
-              <span class="lang-en">Built for One-Hand Play</span>
-              <span class="lang-ko">한 손 모바일 플레이 최적화</span>
-            </h3>
-            <p>
-              <span class="lang-en">Crisp contrast, generous tap targets, and responsive portrait layouts tuned across phones, tall screens, and tablets.</span>
-              <span class="lang-ko">높은 대비, 넉넉한 터치 영역, 다양한 스마트폰과 태블릿 화면비에 맞춘 세로 레이아웃을 기본으로 설계합니다.</span>
-            </p>
-          </article>
-
-          <article class="craft-card reveal">
-            <div class="craft-icon craft-icon-sunny" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-            </div>
-            <h3>
-              <span class="lang-en">Player-First Privacy</span>
-              <span class="lang-ko">플레이어 프라이버시 존중</span>
-            </h3>
-            <p>
-              <span class="lang-en">No forced sign-ups or unnecessary permissions. Your progress stays on your device, backed by clear consent and transparent policies.</span>
-              <span class="lang-ko">불필요한 회원가입이나 권한 요구 없이 기기에 진행도를 저장하며, 투명한 동의 절차와 개인정보처리방침을 제공합니다.</span>
-            </p>
-          </article>
-        </div>
-
-        <aside class="story-strip reveal" aria-labelledby="story-title">
-          <img class="story-logo" src="brand/mongforest-logo-transparent.png" width="1440" height="960" alt="MongForest official logo">
-          <div>
-            <h3 id="story-title">
-              <span class="lang-en">Why "MongForest"?</span>
-              <span class="lang-ko">MongForest라는 이름의 이야기</span>
-            </h3>
-            <p>
-              <span class="lang-en">Born from three favorite ice-cream flavors—Mint Choco, Choco Forest, and Almond—our studio pairs playful sweetness with calm forest clarity, turning tiny clues into a rich picture.</span>
-              <span class="lang-ko">민트초코·초코나무숲·아몬드 봉봉 세 가지 아이스크림에서 시작된 이름입니다. 숲처럼 편안한 색감 위에 유쾌하고 달콤한 퍼즐의 순간을 차곡차곡 쌓아 갑니다.</span>
-            </p>
-          </div>
-          <div class="flavor-swatches" aria-hidden="true">
-            <span class="flavor-dot" style="background:#AAF0D7" title="Mint Choco"></span>
-            <span class="flavor-dot" style="background:#BAD685" title="Choco Forest"></span>
-            <span class="flavor-dot" style="background:#F5D99C" title="Almond"></span>
-          </div>
-        </aside>
+    <section class="container support" id="support" aria-labelledby="support-title">
+      <h2 id="support-title"><span class="lang-en">Player Support</span><span class="lang-ko">고객지원</span></h2>
+      <div class="questions">
+        <details>
+          <summary><span class="lang-en">Where can I download the games?</span><span class="lang-ko">게임은 어디서 설치하나요?</span></summary>
+          <p><span class="lang-en">You can get Dice Sort Puzzle on Android from <a href="https://play.google.com/store/apps/details?id=com.mongforest.number.sort.puzzle">Google Play</a>. Block Sort Factory and Dice Sort are still in development.</span>
+            <span class="lang-ko">Android에서 <a href="https://play.google.com/store/apps/details?id=com.mongforest.number.sort.puzzle">Google Play</a>를 열어 Dice Sort Puzzle을 설치하세요. Block Sort Factory와 Dice Sort는 아직 개발 중입니다.</span></p>
+        </details>
+        <details>
+          <summary><span class="lang-en">How do I report a bug?</span><span class="lang-ko">게임에서 오류를 발견했어요.</span></summary>
+          <p><span class="lang-en"><a href="#contact">Email us</a> the game name, your device model and what happened just before the problem. A stage number or screenshot can help us reproduce it.</span>
+            <span class="lang-ko">게임 이름, 기기 모델, 문제가 생기기 직전에 한 행동을 <a href="#contact">이메일로 알려주세요</a>. 스테이지 번호나 화면 캡처가 있으면 원인을 찾는 데 도움이 됩니다.</span></p>
+        </details>
+        <details>
+          <summary><span class="lang-en">What if an in-game purchase is missing?</span><span class="lang-ko">구매한 아이템이 안 보여요.</span></summary>
+          <p><span class="lang-en"><a href="#contact">Send us</a> the game name, item and approximate purchase time. Please leave out passwords and card details.</span>
+            <span class="lang-ko">게임 이름과 구매한 아이템, 대략적인 결제 시각을 <a href="#contact">이메일로 알려주세요</a>. 비밀번호와 카드 정보는 보내지 마세요.</span></p>
+        </details>
+        <details>
+          <summary><span class="lang-en">How can I request data deletion?</span><span class="lang-ko">개인정보 삭제는 어떻게 요청하나요?</span></summary>
+          <p><span class="lang-en">Check the <a href="#privacy">privacy policy for your game</a> or email us with the game name and what you would like deleted.</span>
+            <span class="lang-ko"><a href="#privacy">게임별 개인정보처리방침</a>을 확인하거나 게임 이름과 삭제할 정보를 적어 이메일로 요청해 주세요.</span></p>
+        </details>
       </div>
     </section>
 
-    <!-- Support & Legal Hub -->
-    <section class="band band-soft" id="support" aria-labelledby="support-title">
+    <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker">
-              <span class="lang-en">Support &amp; Legal</span>
-              <span class="lang-ko">지원 및 정책</span>
-            </span>
-            <h2 id="support-title">
-              <span class="lang-en">Need help or have feedback?</span>
-              <span class="lang-ko">문의사항이나 피드백이 있으신가요?</span>
-            </h2>
-          </div>
-          <p>
-            <span class="lang-en">Reach out anytime for gameplay support, purchase questions, or privacy &amp; data deletion requests.</span>
-            <span class="lang-ko">게임 이용 문의, 버그 제보, 결제 지원 및 개인정보 삭제 요청을 언제든 편하게 보내 주세요.</span>
-          </p>
+        <h2 id="contact-title"><span class="lang-en">Get in touch</span><span class="lang-ko">문의하기</span></h2>
+        <p><span class="lang-en">Need a hand or have an idea for a game? Write to our team.</span><span class="lang-ko">게임을 하다 궁금한 점이나 나누고 싶은 이야기가 있다면 메일로 보내주세요.</span></p>
+        <div class="email">
+          <a id="mail" href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a>
+          <button id="copy-email" type="button" aria-label="Copy email address" data-label-ko="이메일 주소 복사">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H6a3 3 0 0 0-3 3v8a1 1 0 0 0 1 1h1"/></svg>
+          </button>
         </div>
-
-        <div class="support-grid">
-          <div class="support-card reveal">
-            <span class="support-label"><span class="lang-en">Direct Contact</span><span class="lang-ko">고객 지원 이메일</span></span>
-            <h3>mongforest.help@gmail.com</h3>
-            <p>
-              <span class="lang-en">Bug reports, purchase assistance, and data deletion inquiries.</span>
-              <span class="lang-ko">버그 제보, 결제 문의 및 데이터 삭제 요청 창구입니다.</span>
-            </p>
-            <div class="support-actions">
-              <a class="btn btn-primary" style="padding:.58rem 1.15rem;font-size:.88rem;" href="mailto:mongforest.help@gmail.com">
-                <span class="lang-en">Send Email</span>
-                <span class="lang-ko">이메일 보내기</span>
-              </a>
-              <button type="button" id="copy-email" class="email-copy-btn" data-email="mongforest.help@gmail.com">
-                <span class="lang-en">Copy Address</span>
-                <span class="lang-ko">주소 복사</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="support-card reveal">
-            <span class="support-label"><span class="lang-en">Storefront</span><span class="lang-ko">공식 스토어</span></span>
-            <h3>Google Play — MongForest</h3>
-            <p>
-              <span class="lang-en">Browse all published Android titles and updates directly on our official Google Play developer page.</span>
-              <span class="lang-ko">MongForest의 공식 Android 개발자 페이지에서 모든 출시작과 업데이트를 확인하세요.</span>
-            </p>
-            <div class="support-actions">
-              <a class="btn btn-secondary" style="padding:.58rem 1.15rem;font-size:.88rem;" href="https://play.google.com/store/apps/developer?id=MongForest" target="_blank" rel="noopener">
-                <span class="lang-en">Visit Developer Page ↗</span>
-                <span class="lang-ko">개발자 페이지 열기 ↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="support-card reveal">
-            <span class="support-label"><span class="lang-en">Legal &amp; Privacy</span><span class="lang-ko">정책 및 이용약관</span></span>
-            <h3><span class="lang-en">Transparent Policies</span><span class="lang-ko">투명한 운영 정책</span></h3>
-            <ul class="policy-link-list">
-              <li><a href="terms.html"><span class="lang-en">Terms of Service →</span><span class="lang-ko">서비스 이용약관 →</span></a></li>
-              <li><a href="brick-sort/privacy.html"><span class="lang-en">Privacy Policy — Block Sort Factory →</span><span class="lang-ko">개인정보처리방침 — Block Sort Factory →</span></a></li>
-              <li><a href="dice-sort-puzzle/privacy.html"><span class="lang-en">Privacy Policy — Dice Sort →</span><span class="lang-ko">개인정보처리방침 — Dice Sort →</span></a></li>
-            </ul>
-          </div>
-        </div>
+        <p id="copy-status" role="status"></p>
       </div>
     </section>
   </main>
 
-  <!-- Official Evergreen Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="brand/mongforest-logo-transparent.png" width="1440" height="960" alt="MongForest">
-          <p>
-            <span class="lang-en">Independent mobile puzzle studio crafting clean, tactile logic games.</span>
-            <span class="lang-ko">명쾌한 규칙과 정직한 손맛의 모바일 퍼즐을 만드는 독립 게임 스튜디오.</span>
-          </p>
+          <a href="#top"><img src="brand/mongforest-logo-transparent.png" width="1242" height="1037" alt="MongForest"></a>
         </div>
-
         <div class="footer-col">
-          <h4><span class="lang-en">Games</span><span class="lang-ko">게임</span></h4>
-          <ul>
-            <li><a href="#block-sort-factory">Block Sort Factory</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.mongforest.number.sort.puzzle" target="_blank" rel="noopener">Dice Sort Puzzle ↗</a></li>
-            <li><a href="#games">Dice Sort</a></li>
-          </ul>
+          <h3><span class="lang-en">Studio</span><span class="lang-ko">스튜디오</span></h3>
+          <a href="#games"><span class="lang-en">Games</span><span class="lang-ko">게임</span></a>
+          <a href="#studio"><span class="lang-en">About Us</span><span class="lang-ko">스튜디오 소개</span></a>
+          <a href="#support"><span class="lang-en">Support</span><span class="lang-ko">고객지원</span></a>
+          <a href="#contact"><span class="lang-en">Contact</span><span class="lang-ko">문의하기</span></a>
         </div>
-
-        <div class="footer-col">
-          <h4><span class="lang-en">Legal</span><span class="lang-ko">정책</span></h4>
-          <ul>
-            <li><a href="terms.html"><span class="lang-en">Terms of Service</span><span class="lang-ko">서비스 이용약관</span></a></li>
-            <li><a href="brick-sort/privacy.html"><span class="lang-en">Privacy — Block Sort Factory</span><span class="lang-ko">개인정보처리방침 (Block Sort Factory)</span></a></li>
-            <li><a href="dice-sort-puzzle/privacy.html"><span class="lang-en">Privacy — Dice Sort</span><span class="lang-ko">개인정보처리방침 (Dice Sort)</span></a></li>
-          </ul>
+        <div class="footer-col" id="privacy">
+          <h3><span class="lang-en">Privacy Policies</span><span class="lang-ko">개인정보처리방침</span></h3>
+          <a href="https://flaxen-glade-d79.notion.site/Privacy-Policy-EN-abb01e83300f4396ac5eff4505fc4860" rel="noopener" target="_blank">Dice Sort Puzzle<span class="lang-ko"> (영문)</span> ↗</a>
+          <a href="brick-sort/privacy.html">Block Sort Factory</a>
+          <a href="dice-sort-puzzle/privacy.html">Dice Sort<span class="lang-ko"> (영문)</span></a>
+          <a href="blocky-bump/privacy.html" data-href-ko="blocky-bump/privacy.html#ko">Block Bump</a>
+          <a href="crayon-logic/privacy.html" data-href-ko="crayon-logic/privacy.html#ko">Crayon Logic</a>
         </div>
-
         <div class="footer-col">
-          <h4><span class="lang-en">Connect</span><span class="lang-ko">문의</span></h4>
-          <ul>
-            <li><a href="mailto:mongforest.help@gmail.com">mongforest.help@gmail.com</a></li>
-            <li><a href="https://play.google.com/store/apps/developer?id=MongForest" target="_blank" rel="noopener">Google Play ↗</a></li>
-          </ul>
+          <h3><span class="lang-en">Terms of Service</span><span class="lang-ko">이용약관</span></h3>
+          <a href="terms.html"><span class="lang-en">MongForest games</span><span class="lang-ko">몽포레스트 게임</span></a>
+          <a href="crayon-logic/terms.html" data-href-ko="crayon-logic/terms.html#ko">Crayon Logic</a>
         </div>
       </div>
-
       <div class="footer-bottom">
-        <span>© 2026 MongForest. All rights reserved.</span>
-        <a href="https://mongforest.com/">mongforest.com</a>
+        <span>© 2027 MongForest. All rights reserved.</span>
+        <a href="#top"><span class="lang-en">Back to top ↑</span><span class="lang-ko">맨 위로 ↑</span></a>
       </div>
     </div>
   </footer>
 
-  <script src="site.js"></script>
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-inner">
+      <div class="gallery-header">
+        <h2 id="gallery-title"></h2>
+        <button id="dismiss" type="button" aria-label="Close gallery" data-label-ko="미리보기 닫기" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+        </button>
+      </div>
+      <img id="shot" src="assets/games/dice-sort-puzzle/01.webp" alt="" width="540" height="960" loading="lazy">
+      <div class="steps">
+        <button id="previous" type="button" aria-label="Previous screenshot" data-label-ko="이전 화면"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+        <output id="position" aria-live="polite" aria-atomic="true">
+          <span id="caption"></span> <span id="counter"></span>
+        </output>
+        <button id="next" type="button" aria-label="Next screenshot" data-label-ko="다음 화면"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -1,184 +1,199 @@
-/* MongForest Studio Website Interactive Controller
-   Handles persistent EN/KO language switching, Light/Dark theme toggle,
-   mobile navigation drawer, Block Sort Factory gallery, email copy, and scroll reveal. */
-(function () {
+(() => {
   const root = document.documentElement;
-  const body = document.body;
+  const byId = id => document.getElementById(id);
+  const home = document.body.classList.contains("home");
+  const language = byId("language");
+  const toggle = byId("lang-toggle");
+  const themeToggle = byId("theme-toggle");
+  const isKorean = () => root.lang === "ko";
 
-  /* 1. Language persistence (EN / KO) */
-  const langToggle = document.getElementById("lang-toggle");
-
-  function getInitialLang() {
-    try {
-      const saved = localStorage.getItem("mf-lang");
-      if (saved === "ko" || saved === "en") return saved;
-    } catch (_) {}
-    return (navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en";
+  function read(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
   }
 
-  function updateLocalizedImages(lang) {
-    document.querySelectorAll("[data-src-en][data-src-ko]").forEach(function (img) {
-      const target = lang === "ko" ? img.dataset.srcKo : img.dataset.srcEn;
-      if (target && img.getAttribute("src") !== target) {
-        img.setAttribute("src", target);
-      }
-    });
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Session only. */ }
   }
 
-  function setLang(lang, persist) {
-    if (!body.hasAttribute("data-lang")) return;
-    body.dataset.lang = lang;
+  function setLanguage(lang) {
     root.lang = lang;
-    if (langToggle) {
-      langToggle.textContent = lang === "en" ? "한국어" : "EN";
-      langToggle.setAttribute(
-        "aria-label",
-        lang === "en" ? "한국어로 전환" : "Switch to English"
-      );
+    if (language) language.value = lang;
+    if (toggle) {
+      toggle.textContent = isKorean() ? "EN" : "한국어";
+      toggle.setAttribute("aria-label", isKorean() ? "Switch to English" : "한국어로 전환");
     }
-    updateLocalizedImages(lang);
-    if (window.__mfRefreshGallery) window.__mfRefreshGallery(lang);
-    if (persist) {
-      try { localStorage.setItem("mf-lang", lang); } catch (_) {}
+    if (home) {
+      document.title = isKorean() ? "몽포레스트 — 모바일 퍼즐 게임" : "MongForest — Mobile Puzzle Games";
+      byId("copy-status").textContent = "";
+    } else {
+      document.body.dataset.lang = lang;
+      themeToggle.setAttribute("aria-label", isKorean() ? "어두운 모드" : "Dark mode");
+      byId("menu-toggle").setAttribute("aria-label", isKorean() ? "메뉴" : "Menu");
+    }
+    for (const attr of ["src", "href", "aria-label"]) {
+      const key = attr === "aria-label" ? "label" : attr;
+      for (const element of document.querySelectorAll("[data-" + key + "-ko]")) {
+        const en = "data-" + key + "-en";
+        if (!element.hasAttribute(en)) element.setAttribute(en, element.getAttribute(attr));
+        element.setAttribute(attr, element.getAttribute("data-" + key + "-" + lang));
+      }
     }
   }
 
-  if (body.hasAttribute("data-lang")) {
-    setLang(getInitialLang(), false);
-    if (langToggle) {
-      langToggle.addEventListener("click", function () {
-        setLang(body.dataset.lang === "en" ? "ko" : "en", true);
-      });
+  if (language || toggle) {
+    const stored = read("mf-lang");
+    const initial = ["ko", "en"].includes(stored) ? stored : (/^ko\b/i.test(navigator.language) ? "ko" : "en");
+    setLanguage(initial);
+    function choose(lang) {
+      setLanguage(lang);
+      save("mf-lang", lang);
     }
+    language?.addEventListener("change", () => choose(language.value));
+    toggle?.addEventListener("click", () => choose(isKorean() ? "en" : "ko"));
   }
 
-  /* 2. Theme toggle (Light default for bright casual studio impression; Dark optional) */
-  const themeToggle = document.getElementById("theme-toggle");
+  function setTheme(dark) {
+    root.dataset.theme = dark ? "dark" : "light";
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    if (!home && !toggle) themeToggle.setAttribute("aria-label", "Dark mode");
+  }
+  setTheme(read("mf-theme") === "dark");
+  themeToggle.addEventListener("click", () => {
+    setTheme(root.dataset.theme !== "dark");
+    save("mf-theme", root.dataset.theme);
+  });
 
-  function getInitialTheme() {
+  const header = document.querySelector(".site-nav");
+  const menu = byId("menu-toggle");
+  const nav = byId(menu.getAttribute("aria-controls"));
+  function openMenu(open) {
+    menu.setAttribute("aria-expanded", String(open));
+    header.classList.toggle("expanded", open);
+    nav.classList.toggle("is-open", open);
+  }
+  menu.addEventListener("click", () => {
+    const open = !nav.classList.contains("is-open");
+    openMenu(open);
+    if (open) nav.querySelector("a").focus({preventScroll: true});
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      openMenu(false);
+      menu.focus();
+    }
+  });
+  for (const name of ["focusin", "click"]) {
+    document.addEventListener(name, event => {
+      if (nav.contains(event.target) && name === "focusin") return;
+      if (!menu.contains(event.target)) openMenu(false);
+    });
+  }
+  matchMedia(home ? "(max-width: 860px)" : "(max-width: 1150px)")
+    .addEventListener("change", () => openMenu(false));
+
+  if (!home) return;
+
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let current;
+  function updateHeader() {
+    header.classList.toggle("pinned", window.scrollY > 10);
+    const threshold = header.offsetHeight + 60;
+    let section = sections.filter(item => item.getBoundingClientRect().top <= threshold).pop();
+    if (window.scrollY + innerHeight >= root.scrollHeight - 2) section = byId("contact");
+    if (section === current) return;
+    current = section;
+    links.forEach((link, i) => {
+      if (sections[i] === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, {passive: true});
+  window.addEventListener("resize", updateHeader);
+
+  const mail = byId("mail");
+  const copyStatus = byId("copy-status");
+  let clearStatus;
+  byId("copy-email").addEventListener("click", async () => {
+    clearTimeout(clearStatus);
     try {
-      const saved = localStorage.getItem("mf-theme");
-      if (saved === "dark" || saved === "light") return saved;
-    } catch (_) {}
-    return "light";
-  }
-
-  function applyTheme(theme, persist) {
-    root.dataset.theme = theme;
-    if (themeToggle) {
-      themeToggle.setAttribute(
-        "aria-label",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-      );
-      themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      await navigator.clipboard.writeText(mail.textContent);
+      copyStatus.textContent = isKorean() ? "주소를 복사했어요." : "Email address copied.";
+      clearStatus = setTimeout(() => { copyStatus.textContent = ""; }, 2600);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(mail);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copyStatus.textContent = isKorean() ? "선택한 이메일 주소를 직접 복사해 주세요." : "Copy the selected email address manually.";
     }
-    if (persist) {
-      try { localStorage.setItem("mf-theme", theme); } catch (_) {}
-    }
-  }
+  });
 
-  applyTheme(getInitialTheme(), false);
-  if (themeToggle) {
-    themeToggle.addEventListener("click", function () {
-      const next = root.dataset.theme === "dark" ? "light" : "dark";
-      applyTheme(next, true);
+  // Keep ordinary image links available on browsers without native dialog support.
+  const dialog = byId("gallery");
+  if (!dialog.showModal) return;
+  const shot = byId("shot");
+  const galleries = {
+    dice: {
+      en: ["Mixed dice and empty tubes", "Orange and blue star dice", "Two rows of colored dice",
+           "Dice hidden by question marks", "A pink star over a hidden die"],
+      ko: ["여러 색의 주사위와 빈 통", "주황색과 파란색 별 주사위", "두 줄로 놓인 주사위 통",
+           "물음표로 가려진 주사위", "가려진 주사위 위의 분홍색 별"]
+    },
+    bricks: {
+      en: ["Move the top brick", "Join matching colors", "Fill a tube with one color", "Unwrap the top brick"],
+      ko: ["맨 위 블록 옮기기", "같은 색끼리 붙이기", "한 가지 색으로 채우기", "맨 위 블록의 포장 풀기"]
+    }
+  };
+  let first, captions, index;
+  function display(i) {
+    const count = captions.length;
+    index = (i + count) % count;
+    const caption = captions[index];
+    const number = index + 1;
+    const counter = number + " / " + count;
+    shot.src = first.href.replace("01.webp", "0" + number + ".webp");
+    shot.alt = byId("gallery-title").textContent + " — " + caption;
+    byId("caption").textContent = caption;
+    byId("counter").textContent = counter;
+  }
+  for (const link of document.querySelectorAll("[data-gallery]")) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      first = link;
+      captions = galleries[link.dataset.gallery][root.lang];
+      byId("gallery-title").textContent = link.closest("article").querySelector("h3").textContent;
+      display(0);
+      dialog.showModal();
     });
   }
-
-  /* 3. Mobile navigation drawer */
-  const menuBtn = document.getElementById("menu-toggle");
-  const drawer = document.getElementById("mobile-drawer");
-  if (menuBtn && drawer) {
-    function closeDrawer() {
-      drawer.classList.remove("is-open");
-      menuBtn.setAttribute("aria-expanded", "false");
-    }
-    menuBtn.addEventListener("click", function () {
-      const open = drawer.classList.toggle("is-open");
-      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    drawer.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", closeDrawer);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeDrawer();
-    });
-  }
-
-  /* 4. Block Sort Factory interactive screenshot gallery */
-  const galleryImg = document.getElementById("bsf-shot");
-  const stepBtns = Array.from(document.querySelectorAll(".gallery-step"));
-  const prevBtn = document.getElementById("bsf-prev");
-  const nextBtn = document.getElementById("bsf-next");
-
-  if (galleryImg && stepBtns.length > 0) {
-    let activeIdx = 0;
-
-    function renderShot(idx, langOverride) {
-      activeIdx = (idx + stepBtns.length) % stepBtns.length;
-      const lang = langOverride || body.dataset.lang || "en";
-      const btn = stepBtns[activeIdx];
-      const src = lang === "ko" ? btn.dataset.ko : btn.dataset.en;
-      const alt = lang === "ko" ? btn.dataset.altKo : btn.dataset.altEn;
-
-      if (src) galleryImg.setAttribute("src", src);
-      if (alt) galleryImg.setAttribute("alt", alt);
-
-      stepBtns.forEach(function (el, i) {
-        const isCurrent = i === activeIdx;
-        el.classList.toggle("is-active", isCurrent);
-        el.setAttribute("aria-pressed", isCurrent ? "true" : "false");
-      });
-    }
-
-    window.__mfRefreshGallery = function (lang) {
-      renderShot(activeIdx, lang);
-    };
-
-    stepBtns.forEach(function (btn, idx) {
-      btn.addEventListener("click", function () {
-        renderShot(idx);
-      });
-    });
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () { renderShot(activeIdx - 1); });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () { renderShot(activeIdx + 1); });
-    }
-
-    renderShot(0);
-  }
-
-  /* 5. One-click email copy button */
-  const copyBtn = document.getElementById("copy-email");
-  if (copyBtn && navigator.clipboard) {
-    copyBtn.addEventListener("click", function () {
-      const email = copyBtn.dataset.email || "mongforest.help@gmail.com";
-      navigator.clipboard.writeText(email).then(function () {
-        const isKo = body.dataset.lang === "ko";
-        const prevHtml = copyBtn.innerHTML;
-        copyBtn.textContent = isKo ? "복사됨 ✓" : "Copied ✓";
-        setTimeout(function () {
-          copyBtn.innerHTML = prevHtml;
-        }, 1800);
-      }).catch(function () {});
-    });
-  }
-
-  /* 6. Gentle scroll reveal */
-  const reveals = document.querySelectorAll(".reveal");
-  if (reveals.length > 0 && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el) { observer.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("is-visible"); });
-  }
+  byId("dismiss").addEventListener("click", () => dialog.close());
+  // WebKit doesn't always restore focus to a link activated by a tap.
+  dialog.addEventListener("close", () => {
+    if (!dialog.open) first?.focus({preventScroll: true});
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+  byId("previous").addEventListener("click", () => display(index - 1));
+  byId("next").addEventListener("click", () => display(index + 1));
+  dialog.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight") display(index + 1);
+    if (event.key === "ArrowLeft") display(index - 1);
+  });
+  let start;
+  shot.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive: true});
+  shot.addEventListener("touchend", event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) display(index + (dx > 0 ? -1 : 1));
+    start = null;
+  });
 })();

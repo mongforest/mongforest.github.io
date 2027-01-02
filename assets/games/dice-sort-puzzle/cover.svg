@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" fill="none">
+  <defs>
+    <linearGradient id="die-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF7868"/>
+      <stop offset="100%" stop-color="#E63935"/>
+    </linearGradient>
+    <linearGradient id="die-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4DB5FF"/>
+      <stop offset="100%" stop-color="#1E6EEB"/>
+    </linearGradient>
+    <linearGradient id="die-yellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE66D"/>
+      <stop offset="100%" stop-color="#F5A600"/>
+    </linearGradient>
+    <linearGradient id="die-mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60F2BE"/>
+      <stop offset="100%" stop-color="#0EA874"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft shadow ellipse -->
+  <ellipse cx="160" cy="146" rx="112" ry="14" fill="rgba(125,35,10,0.22)"/>
+  <!-- Back left blue die -->
+  <g transform="translate(46 46) rotate(-11 32 32)">
+    <rect x="0" y="6" width="64" height="64" rx="16" fill="#134DB0"/>
+    <rect x="0" y="0" width="64" height="64" rx="16" fill="url(#die-blue)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+    <rect x="7" y="5" width="50" height="14" rx="7" fill="rgba(255,255,255,0.24)"/>
+    <circle cx="20" cy="20" r="5.5" fill="#FFFFFF"/>
+    <circle cx="44" cy="20" r="5.5" fill="#FFFFFF"/>
+    <circle cx="20" cy="44" r="5.5" fill="#FFFFFF"/>
+    <circle cx="44" cy="44" r="5.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Back right mint die -->
+  <g transform="translate(210 48) rotate(12 32 32)">
+    <rect x="0" y="6" width="64" height="64" rx="16" fill="#09734E"/>
+    <rect x="0" y="0" width="64" height="64" rx="16" fill="url(#die-mint)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+    <rect x="7" y="5" width="50" height="14" rx="7" fill="rgba(255,255,255,0.28)"/>
+    <circle cx="20" cy="20" r="5.2" fill="#0B3B2B"/>
+    <circle cx="32" cy="32" r="5.2" fill="#0B3B2B"/>
+    <circle cx="44" cy="44" r="5.2" fill="#0B3B2B"/>
+  </g>
+  <!-- Center red hero die -->
+  <g transform="translate(116 56) rotate(-4 38 38)">
+    <rect x="0" y="8" width="76" height="76" rx="19" fill="#B52220"/>
+    <rect x="0" y="0" width="76" height="76" rx="19" fill="url(#die-red)" stroke="rgba(255,255,255,0.5)" stroke-width="2.2"/>
+    <rect x="9" y="6" width="58" height="16" rx="8" fill="rgba(255,255,255,0.26)"/>
+    <circle cx="22" cy="22" r="6" fill="#FFFFFF"/>
+    <circle cx="54" cy="22" r="6" fill="#FFFFFF"/>
+    <circle cx="38" cy="38" r="6" fill="#FFFFFF"/>
+    <circle cx="22" cy="54" r="6" fill="#FFFFFF"/>
+    <circle cx="54" cy="54" r="6" fill="#FFFFFF"/>
+  </g>
+  <!-- Top floating yellow die -->
+  <g transform="translate(154 14) rotate(9 31 31)">
+    <rect x="0" y="6" width="62" height="62" rx="16" fill="#BA7B00"/>
+    <rect x="0" y="0" width="62" height="62" rx="16" fill="url(#die-yellow)" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+    <rect x="8" y="5" width="46" height="13" rx="6.5" fill="rgba(255,255,255,0.34)"/>
+    <circle cx="19" cy="18" r="4.8" fill="#593500"/>
+    <circle cx="43" cy="18" r="4.8" fill="#593500"/>
+    <circle cx="19" cy="31" r="4.8" fill="#593500"/>
+    <circle cx="43" cy="31" r="4.8" fill="#593500"/>
+    <circle cx="19" cy="44" r="4.8" fill="#593500"/>
+    <circle cx="43" cy="44" r="4.8" fill="#593500"/>
+  </g>
+</svg>
