@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko" data-ui="dashboard"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>몽포레스트 · 홈페이지 방문 통계</title>
+<style>
+@@STYLE@@
+html{background:var(--bg)}
+.mf-page{max-width:1160px;font-size:.98rem;font-variant-numeric:tabular-nums}
+.mf-page h1{font-size:clamp(1.35rem,3vw,1.9rem)}
+.mf-page h2{font-size:1.1rem;margin-bottom:.6rem}
+header,nav,.rail,.summary,.tabs,.heading{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+header,.rail,.heading{justify-content:space-between}
+header{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center}
+.brand img{width:56px;height:47px;border-radius:14px;background:#112c24;padding:5px}
+small,.note,dt{color:var(--muted);font-size:.87rem}
+#demo{font-weight:700;background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px}
+.rail{margin:18px 0 8px}
+.tabs{gap:3px}
+.tabs button{min-height:44px;border:1px solid transparent;background:none;padding:6px 13px}
+.tabs button[aria-pressed="true"]{font-weight:750;background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.summary{margin:0 0 14px;padding:14px 0;gap:12px}
+.summary div{flex:1 0 140px}
+dd{font-weight:730;font-size:clamp(1.45rem,3.3vw,2.1rem);line-height:1.35;letter-spacing:-.035em;margin:0}
+dt{font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(15px,2.3vw,24px)}
+#chart{display:flex;align-items:end;gap:0;height:170px;padding-top:12px;border-bottom:1px solid var(--line);justify-content:center}
+.column{display:flex;align-items:end;justify-content:center;gap:6%;height:100%;min-width:0;flex:1}
+.column i{width:36%;max-width:40px;border-radius:4px 4px 0 0}
+.daily,.views{background:var(--text)}
+.views{background:var(--muted);opacity:.55}
+.legend i{display:inline-block;width:11px;height:11px;margin:0 4px 0 12px;border-radius:2px}
+.axis{display:flex;justify-content:space-between;font-size:.83rem;color:var(--muted);margin:5px 0 14px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.layout section{min-width:0}
+.line{display:grid;grid-template-columns:minmax(90px,1.7fr) minmax(44px,1fr) minmax(48px,auto);gap:12px;align-items:center;padding:7px 0}
+.line b{text-align:right;font-weight:670}
+.line i{display:block;height:7px;border-radius:6px;background:var(--ph)}
+.line i span{display:block;height:100%;border-radius:6px;background:var(--muted)}
+#chart.dense{gap:0}
+#chart.dense .column{gap:0}
+#chart.dense .column i{width:42%;border-radius:0}
+#sources table{font-size:.89rem}
+#sources :is(td,th){padding:.35rem .2rem}
+.axis span{flex:1;text-align:center}
+.axis span:first-child:not(:only-child){text-align:left}
+.axis span:last-child:not(:only-child){text-align:right}
+.line + h2{margin-top:1.6rem}
+summary{color:var(--accent);padding:7px 0}
+.mf-table :is(th,td){text-align:right;padding:.5rem .4rem}
+.mf-table :is(th,td):first-child{text-align:left;white-space:nowrap}
+footer{padding:20px 4px;line-height:1.8}
+#empty{padding:28px;margin:18px 0}
+@media(max-width:730px){.layout{grid-template-columns:1fr}.summary div{flex-basis:43%}.mf-page{font-size:.91rem}.tabs button{padding:5px 10px}.heading{gap:0}.legend i:first-child{margin-left:0}.line{gap:8px}.mf-table{font-size:.84rem}}
+</style></head>
+<body class="mf-page">
+<header><div class="brand"><img src="data:image/png;base64,@@LOGO@@" alt=""><div><h1>홈페이지 방문 통계</h1><small><a href="https://mongforest.com/" rel="noreferrer">mongforest.com</a> · 한국 시간</small></div></div>
+<span id="demo" hidden>예시 데이터 · 실제 방문 기록이 아닙니다</span><small id="updated"></small></header>
+<main>
+<div class="rail"><nav class="tabs" aria-label="조회 기간"><button data-n="1">오늘</button><button data-n="7">7일</button><button data-n="30">30일</button><button data-n="90">90일</button></nav>
+<span id="dates" class="note" aria-live="polite"></span></div>
+<p class="note">통계를 허용한 브라우저만 집계합니다. 같은 브라우저로 하루에 여러 번 열어도 방문자는 한 번만 셉니다.</p>
+<div class="panel" id="empty" hidden>이 기간에 수집된 조회 기록이 없습니다. 통계에 동의한 방문이 없거나 수집이 중단됐을 수 있습니다.</div>
+<div id="content">
+<dl class="summary">
+<div><dt>오늘 방문 브라우저</dt><dd id="people"></dd></div>
+<div><dt>홈페이지 조회</dt><dd id="views"></dd></div>
+<div><dt>게임 미리보기 열기</dt><dd id="previews"></dd></div>
+<div><dt>Google Play 클릭률</dt><dd id="rate"></dd></div>
+</dl>
+<section class="panel">
+<div class="heading"><h2>날짜별 방문 추이</h2><div class="legend note"><i class="daily"></i>방문 브라우저<i class="views"></i>조회 수</div></div>
+<div id="chart" aria-hidden="true"></div><div class="axis" id="axis"></div>
+<details><summary>날짜별 수치 보기</summary><div class="mf-scroll"><table class="mf-table"><thead><tr><th>날짜</th><th>방문 브라우저</th><th>조회</th><th>미리보기</th><th>스토어 클릭</th></tr></thead><tbody id="daily"></tbody></table></div></details>
+</section>
+<div class="layout">
+<section class="panel"><h2>게임별 행동</h2><div id="games"></div><p class="note" id="ratio"></p></section>
+<section class="panel"><h2>유입 경로별 Google Play 클릭률</h2><div id="sources" class="mf-scroll"><table class="mf-table"><thead><tr><th>유입 경로</th><th>조회</th><th>클릭률</th></tr></thead><tbody id="channels"></tbody></table></div><p class="note">브라우저가 이전 사이트를 알려 주지 않은 경우도 ‘직접·알 수 없음’에 포함됩니다.</p></section>
+<section class="panel"><h2>어디까지 둘러봤나요?</h2><div id="sections"></div><p class="note">섹션 제목이 화면에 들어온 조회를 한 번씩 셉니다. 같은 사람이 여러 섹션을 볼 수 있습니다.</p></section>
+<section class="panel"><h2>고객지원과 문의</h2><div id="help"></div><p class="note">메일 버튼을 눌러도 실제 발송 여부나 내용은 확인하지 않습니다.</p></section>
+<section class="panel"><h2>화면 너비별 조회</h2><div id="screens"></div></section>
+<section class="panel"><h2>표시 언어와 설정 변경</h2><div id="languages"></div></section>
+</div>
+</div>
+</main>
+<footer class="note">오늘 수치는 조회 시점까지의 집계입니다. 선택한 기간에 같은 사람이 다른 날이나 다른 기기로 방문하면 다시 셉니다. 저장소 초기화나 통신 차단으로 수치에 오차가 생길 수 있습니다. 실제 최신 통계는 ‘홈페이지 통계 열기.command’를 실행해 확인하세요.</footer>
+<script>
+const data=@@DATA@@;
+const byId=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("ko-KR");
+const text=(id,value)=>byId(id).textContent=value;
+const parts={};
+for(const {day,metric,n,f} of data.rows){
+  (parts[day]??={})[metric]=[n,f];
+}
+byId("demo").hidden=!data.demo;
+text("updated",data.asof+" 기준");
+const days=Array.from({length:90},(_,i)=>new Date(Date.parse(data.day)-i*86400000).toISOString().slice(0,10));
+function render(n){
+ for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-pressed",String(Number(b.dataset.n)===n));
+ const dates=days.slice(0,n);
+ const value=(day,key,i=0)=>parts[day]?.[key]?.[i]??0;
+ const total=(key,i=0)=>dates.reduce((sum,d)=>sum+value(d,key,i),0);
+ const views=total("view"), clicks=total("play_card",1)+total("play_help",1);
+ text("dates",dates.at(-1)+(n===1?"":" ~ "+data.day));
+ byId("content").hidden=!views;
+ byId("empty").hidden=!!views;
+ if(!views)return;
+ text("people",parts[data.day]?fmt(value(data.day,"view",1)):"—");
+ text("views",fmt(views));
+ text("previews",fmt(total("preview_dice")+total("preview_bricks")));
+ text("rate",(100*clicks/views).toFixed(1)+"%");
+ text("ratio",fmt(views)+"회 조회 중 "+fmt(clicks)+"회에서 Dice Sort Puzzle의 Google Play 링크를 눌렀습니다. 클릭률에는 한 화면에서 반복한 클릭을 한 번만 반영합니다. 설치 여부는 알 수 없습니다.");
+ const max=Math.max(...dates.map(d=>value(d,"view")));
+ byId("chart").replaceChildren();
+ byId("chart").classList.toggle("dense",n>30);
+ byId("daily").replaceChildren();
+ for(const d of dates){
+  const metrics=[value(d,"view",1),value(d,"view"),value(d,"preview_dice")+value(d,"preview_bricks"),value(d,"play_card")+value(d,"play_help")];
+  const bar=document.createElement("div");
+  bar.className="column";
+  bar.title=d+" · 방문 "+fmt(metrics[0])+" · 조회 "+fmt(metrics[1]);
+  for(const [i,kind] of ["daily","views"].entries()){
+   const strip=document.createElement("i");
+   strip.className=kind;strip.style.height=100*metrics[i]/max+"%";bar.append(strip);
+  }
+  byId("chart").prepend(bar);
+  const row=byId("daily").insertRow();
+  row.insertCell().textContent=d.slice(5).replace("-","/");
+  for(const v of metrics)row.insertCell().textContent=parts[d]?fmt(v):"—";
+ }
+ byId("axis").replaceChildren();
+ for(const d of new Set([dates.at(-1),dates[Math.floor(n/2)],data.day])){
+  const label=document.createElement("span");label.textContent=d.slice(5).replace("-","/");byId("axis").append(label);
+ }
+ function list(id,map){
+  const values=Object.entries(map).map(([key,name])=>[name,total(key)]);
+  const scale=Math.max(...values.map(([,v])=>v),1);
+  byId(id).replaceChildren();
+  for (const [name,num] of values){
+    const row=document.createElement("div");
+    row.className="line";
+    row.innerHTML="<span></span><i aria-hidden='true'><span></span></i><b></b>";
+    row.firstChild.textContent=name;
+    row.querySelector("i span").style.width=100*num/scale+"%";
+    row.lastChild.textContent=fmt(num);
+    byId(id).append(row);
+  }
+ }
+ list("games",{preview_dice:"Dice Sort Puzzle 미리보기",preview_bricks:"Block Sort Factory 미리보기",play_card:"게임 소개 → Google Play",play_help:"고객지원 → Google Play",publisher:"개발자 스토어 열기"});
+ const channelNames={from_direct:"직접·알 수 없음",from_play:"Google Play",from_google:"Google",from_search:"기타 검색",from_social:"소셜 미디어",from_internal:"홈페이지 내부",from_other:"기타 외부 사이트"};
+ byId("channels").replaceChildren();
+ for (const [key,label] of Object.entries(channelNames).sort(([a],[b])=>total(b)-total(a))){
+  const row=byId("channels").insertRow();
+  row.insertCell().textContent=label;
+  row.insertCell().textContent=fmt(total(key));
+  row.insertCell().textContent=total(key)?(100*total(key,1)/total(key)).toFixed(1)+"%":"—";
+ }
+ list("sections",{seen_games:"게임 소개",seen_studio:"스튜디오",seen_support:"고객지원",seen_contact:"문의하기",explore:"게임 둘러보기 클릭"});
+ list("help",{faq_install:"설치 안내 열기",faq_bug:"오류 신고 안내 열기",faq_purchase:"결제 안내 열기",faq_privacy:"개인정보 안내 열기",email:"메일 링크 클릭",copy:"주소 복사 클릭"});
+ list("screens",{size_small:"700px 이하",size_medium:"701~1,100px",size_large:"1,101px 이상"});
+ list("languages",{lang_ko:"한국어로 시작",lang_en:"영어로 시작",language:"언어 변경 횟수",theme:"테마 변경 횟수"});
+}
+for(const button of document.querySelectorAll(".tabs button")) button.onclick=()=>render(Number(button.dataset.n));
+render(7);
+</script>
+</body></html>

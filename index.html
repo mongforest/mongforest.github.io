@@ -25,6 +25,7 @@
     root.classList.add('js');
   </script>
   <script defer src="site.js"></script>
+  <script defer src="visits.js"></script>
 </head>
 <body class="home" id="top">
   <a class="skip" href="#main"><span class="lang-en">Skip to content</span><span class="lang-ko">본문 바로가기</span></a>
@@ -106,7 +107,28 @@
     </section>
 
     <section id="games" class="container games" aria-labelledby="games-title">
-      <h2 id="games-title" class="spark-title">
+      <aside id="visit-choice" aria-labelledby="visit-question" hidden>
+        <div class="visit-text">
+          <p id="visit-question" tabindex="-1">
+            <span class="lang-ko">홈페이지 개선을 위해 방문과 클릭을 집계해도 될까요?</span>
+            <span class="lang-en">May we count visits and clicks to improve our website?</span>
+          </p>
+          <button type="button" id="visit-more" aria-controls="visit-info" aria-expanded="false">
+            <span class="lang-ko">수집 항목과 설정</span><span class="lang-en">What we count and how to opt out</span>
+          </button>
+          <div id="visit-info" hidden>
+            <p class="lang-ko">허용한 뒤부터 방문 횟수, 유입 경로 유형, 화면 크기 구간, 표시 언어, 둘러본 섹션과 버튼 사용 횟수를 Cloudflare에서 일별로 집계합니다. 분석표에는 IP 주소, 개인 식별자, 원본 URL이나 문의 내용을 저장하지 않습니다.</p>
+            <p class="lang-ko">이 브라우저에 선택과 마지막 방문일을 저장해 하루 한 번만 방문자로 셉니다. 일별 통계는 최근 90일간 보관합니다. 거절해도 모든 기능을 쓸 수 있습니다. 하단의 ‘방문 통계 설정’에서 언제든 수집을 중지할 수 있습니다.</p>
+            <p class="lang-en">If you allow analytics, we use Cloudflare to count visits, referral categories, screen size groups, site languages, sections viewed and button use by day. Our reports store no IP addresses, personal identifiers, raw URLs or message contents.</p>
+            <p class="lang-en">We save your choice and last visit date in this browser to count it once a day. We keep daily totals for 90 days. All features work if you decline. You can stop collection at any time in Analytics settings in the footer.</p>
+          </div>
+        </div>
+        <div class="visit-buttons">
+          <button id="visit-no" type="button"><span class="lang-ko">거절</span><span class="lang-en">Decline</span></button>
+          <button id="visit-yes" type="button"><span class="lang-ko">허용</span><span class="lang-en">Allow</span></button>
+        </div>
+      </aside>
+      <h2 id="games-title" class="spark-title" tabindex="-1">
         <svg aria-hidden="true"><use href="#star"/></svg>
         <span class="lang-en">Our Games</span><span class="lang-ko">게임 소개</span>
         <svg aria-hidden="true"><use href="#star"/></svg>
@@ -193,22 +215,22 @@
     <section class="container support" id="support" aria-labelledby="support-title">
       <h2 id="support-title"><span class="lang-en">Player Support</span><span class="lang-ko">고객지원</span></h2>
       <div class="questions">
-        <details>
+        <details data-question="install">
           <summary><span class="lang-en">Where can I download the games?</span><span class="lang-ko">게임은 어디서 설치하나요?</span></summary>
           <p><span class="lang-en">You can get Dice Sort Puzzle on Android from <a href="https://play.google.com/store/apps/details?id=com.mongforest.number.sort.puzzle">Google Play</a>. Block Sort Factory and Dice Sort are still in development.</span>
             <span class="lang-ko">Android에서 <a href="https://play.google.com/store/apps/details?id=com.mongforest.number.sort.puzzle">Google Play</a>를 열어 Dice Sort Puzzle을 설치하세요. Block Sort Factory와 Dice Sort는 아직 개발 중입니다.</span></p>
         </details>
-        <details>
+        <details data-question="bug">
           <summary><span class="lang-en">How do I report a bug?</span><span class="lang-ko">게임에서 오류를 발견했어요.</span></summary>
           <p><span class="lang-en"><a href="#contact">Email us</a> the game name, your device model and what happened just before the problem. A stage number or screenshot can help us reproduce it.</span>
             <span class="lang-ko">게임 이름, 기기 모델, 문제가 생기기 직전에 한 행동을 <a href="#contact">이메일로 알려주세요</a>. 스테이지 번호나 화면 캡처가 있으면 원인을 찾는 데 도움이 됩니다.</span></p>
         </details>
-        <details>
+        <details data-question="purchase">
           <summary><span class="lang-en">What if an in-game purchase is missing?</span><span class="lang-ko">구매한 아이템이 안 보여요.</span></summary>
           <p><span class="lang-en"><a href="#contact">Send us</a> the game name, item and approximate purchase time. Please leave out passwords and card details.</span>
             <span class="lang-ko">게임 이름과 구매한 아이템, 대략적인 결제 시각을 <a href="#contact">이메일로 알려주세요</a>. 비밀번호와 카드 정보는 보내지 마세요.</span></p>
         </details>
-        <details>
+        <details data-question="privacy">
           <summary><span class="lang-en">How can I request data deletion?</span><span class="lang-ko">개인정보 삭제는 어떻게 요청하나요?</span></summary>
           <p><span class="lang-en">Check the <a href="#privacy">privacy policy for your game</a> or email us with the game name and what you would like deleted.</span>
             <span class="lang-ko"><a href="#privacy">게임별 개인정보처리방침</a>을 확인하거나 게임 이름과 삭제할 정보를 적어 이메일로 요청해 주세요.</span></p>
@@ -260,6 +282,10 @@
       </div>
       <div class="footer-bottom">
         <span>© 2027 MongForest. All rights reserved.</span>
+        <button id="visit-settings" type="button" aria-controls="visit-choice" hidden>
+          <span class="lang-ko">방문 통계 설정</span><span class="lang-en">Analytics settings</span>
+          <span id="visit-state" aria-live="polite"></span>
+        </button>
         <a href="#top"><span class="lang-en">Back to top ↑</span><span class="lang-ko">맨 위로 ↑</span></a>
       </div>
     </div>

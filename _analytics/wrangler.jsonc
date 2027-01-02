@@ -1,0 +1,15 @@
+{
+  "name": "mongforest-site-counts",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-08-08",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "routes": [{ "pattern": "stats.mongforest.com", "custom_domain": true }],
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "mongforest-site-counts",
+    "database_id": "9ebd8cf3-f594-472a-9902-0c29b10ee29c"
+  }],
+  "triggers": { "crons": ["5 15 * * *"] }
+}

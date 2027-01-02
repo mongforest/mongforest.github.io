@@ -743,3 +743,41 @@ body:not(.home) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Optional site statistics. This stays in the page flow, clear of the game links. */
+#visit-choice:not([hidden]) {
+  margin: 0 auto clamp(28px, 3vw, 42px);
+  padding: 17px 22px;
+  background: var(--tint);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  border-radius: 20px;
+  max-width: 900px;
+}
+.visit-text { flex: 1 1 370px; }
+#visit-question { font-weight: 800; }
+#visit-more, #visit-settings { text-decoration: underline; text-underline-offset: .24em; }
+#visit-more { min-height: 32px; color: var(--link); font-size: .94rem; }
+#visit-info { font-size: .92rem; color: var(--ink-secondary); }
+#visit-info p { margin-top: .55em; }
+.visit-buttons { display: flex; gap: 12px; flex: 1 1 195px; max-width: 285px; }
+.visit-buttons button {
+  flex: 1;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--link);
+  color: var(--link);
+  background: var(--surface);
+  border-radius: 14px;
+  font-weight: 800;
+}
+.visit-buttons button:hover { color: var(--surface); background: var(--link); }
+#visit-settings { min-height: 44px; }
+#visit-settings:focus-visible { outline-color: #77bdff; }
+#visit-settings:hover { color: white; }
+@media (max-width: 700px) {
+  #visit-choice { max-width: 460px; padding: 16px; }
+  .visit-buttons { max-width: none; }
+}
